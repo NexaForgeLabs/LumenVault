@@ -1,244 +1,393 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>LumenVault — save in pockets on Stellar</title>
-<meta name="description" content="Goal-pocket savings and family allowance wallet on Stellar. Save in pockets, spend with permission, cash out locally.">
-<meta name="theme-color" content="#05070a">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LumenVault — Money that follows your rules</title>
+<meta name="description" content="LumenVault by NexaForge: goal-pocket savings and family allowance wallet on Stellar. Locks and caps enforced by a Soroban vault.">
+<meta name="theme-color" content="#060809">
+<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../assets/nexaforge-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--y:#fdce00;--y2:#ff9d00;--bg:#05070a;--ink:#f7f9fc;--mut:#9aa7b8;--line:rgba(255,255,255,.11);--glass:rgba(255,255,255,.055);--r:22px}
+:root{--bg:#060809;--panel:#0b0e11;--panel2:#10141a;--line:rgba(255,255,255,.09);--ink:#f4f6f8;--mut:#98a2b3;--dim:#667085;--y:#fdce00;--amber:#ff9d00;--mint:#3ddc97;--blue:#6ea8ff;--red:#ff8a70;--r:20px}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);margin:0;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:
+ radial-gradient(900px 520px at 85% -10%,rgba(253,206,0,.16),transparent 60%),
+ radial-gradient(760px 520px at -10% 30%,rgba(62,120,255,.10),transparent 60%),
+ linear-gradient(180deg,#080a0c,#060809)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:72px 72px;mask-image:radial-gradient(1000px 640px at 50% 0%,#000 30%,transparent 78%)}
 ::selection{background:var(--y);color:#111}
-#stars{position:fixed;inset:0;z-index:-3}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-2;opacity:.55;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
-.orb.a{width:520px;height:520px;background:radial-gradient(circle,#fdce0055,transparent 65%);top:-180px;right:-120px}
-.orb.b{width:460px;height:460px;background:radial-gradient(circle,#3b82f633,transparent 65%);bottom:-160px;left:-140px;animation-delay:-6s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,50px) scale(1.12)}}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px) saturate(1.4);background:rgba(5,7,10,.72);border-bottom:1px solid var(--line)}
-.navin{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
-.logo{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid #fdce0055;box-shadow:0 0 24px #fdce0033}
-.brand{font-weight:900;font-size:19px;letter-spacing:-.02em}.brand span{color:var(--y)}
-.brand small{display:block;font-size:10px;letter-spacing:.22em;color:var(--mut);font-weight:700}
-.navlinks{margin-left:auto;display:flex;gap:6px;align-items:center}
-.navlinks a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:99px;transition:.25s}
-.navlinks a:hover{color:#111;background:var(--y)}
-.live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#7ee787;border:1px solid #7ee78744;padding:7px 11px;border-radius:99px}
-.dot{width:8px;height:8px;border-radius:50%;background:#7ee787;animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #7ee78766}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-main{max-width:1180px;margin:auto;padding:0 18px 90px}
-.hero{text-align:center;padding:64px 0 30px;position:relative}
-.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #fdce0066;color:var(--y);border-radius:99px;padding:7px 15px;font-size:13px;font-weight:700;background:#fdce000d;animation:rise .7s both}
-h1{font-size:clamp(46px,9vw,92px);line-height:.98;margin:20px 0 8px;letter-spacing:-.045em;font-weight:950;animation:rise .55s both}
-h1 .grad{background:linear-gradient(92deg,#fff 20%,var(--y) 55%,var(--y2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.typing{font-size:clamp(18px,3.4vw,27px);font-weight:750;min-height:1.5em;color:#e8edf5;animation:rise .55s .05s both}
-.typing b{color:var(--y)}
-.caret{display:inline-block;width:3px;height:1em;background:var(--y);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.sub{color:var(--mut);max-width:640px;margin:14px auto 0;line-height:1.65;animation:rise .55s .1s both}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.flow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:30px;align-items:center;animation:rise .55s .15s both}
-.flow b{background:var(--glass);backdrop-filter:blur(12px);padding:10px 15px;border-radius:99px;border:1px solid var(--line);font-size:14px;transition:.3s}
-.flow b:hover{border-color:var(--y);transform:translateY(-3px);box-shadow:0 10px 30px #fdce0022}
-.flow i{color:var(--y);font-style:normal;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(4px)}}
-.ticker{margin:34px auto 0;max-width:860px;overflow:hidden;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04);backdrop-filter:blur(12px);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.ticker div{display:flex;gap:44px;width:max-content;padding:10px 0;animation:tick 30s linear infinite;font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
-.ticker b{color:var(--y)}
-@keyframes tick{to{transform:translateX(-50%)}}
-.dash{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:16px;margin-top:38px}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(16px);position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(253,206,0,.13),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover{transform:translateY(-4px);border-color:rgba(253,206,0,.45);box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.card:hover::before{opacity:1}
-.card h2{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
-.card h3{margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.muted{color:var(--mut);font-size:14px;line-height:1.6}
-.big{font-size:clamp(38px,5vw,54px);font-weight:950;letter-spacing:-.04em;line-height:1.05;margin:8px 0 2px}
-.big small{font-size:16px;color:var(--y);letter-spacing:0}
-.delta{color:#7ee787;font-weight:800;font-size:13px}
-#spark{width:100%;height:86px;display:block;margin-top:12px}
-.ringwrap{display:flex;align-items:center;gap:18px;margin-top:14px}
-.ring{transform:rotate(-90deg);flex:none}
-.ring .track{stroke:rgba(255,255,255,.09)}
-.ring .prog{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)}
-.ringnum{font-size:34px;font-weight:950}
-.legend{display:grid;gap:9px;margin-top:14px;font-size:14px}
-.legend div{display:flex;align-items:center;gap:9px;color:var(--mut)}
-.legend b{margin-left:auto;color:var(--ink)}
-.sw{width:11px;height:11px;border-radius:4px;flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
-input,select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.38);color:#fff;margin:7px 0;font-size:15px;outline:none;transition:.25s}
-input:focus,select:focus{border-color:var(--y);box-shadow:0 0 0 4px #fdce0022}
-button{background:linear-gradient(135deg,var(--y),var(--y2));color:#141000;border:0;border-radius:14px;padding:12px 17px;font-weight:850;cursor:pointer;margin:6px 4px 2px 0;font-size:14px;transition:.25s;box-shadow:0 8px 24px #fdce0026}
-button:hover{transform:translateY(-2px);box-shadow:0 14px 32px #fdce0040}
-button:active{transform:scale(.97)}
-button.ghost{background:transparent;color:var(--y);border:1px solid #fdce0077;box-shadow:none}
-button.ghost:hover{background:#fdce0014}
-.amt{font-size:30px;font-weight:920;letter-spacing:-.03em;margin:6px 0}
-.bar{height:11px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:12px 0 8px}
-.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--y),var(--y2),var(--y));background-size:200% 100%;animation:shimmer 2.4s linear infinite;transition:width 1s cubic-bezier(.22,1,.36,1)}
-@keyframes shimmer{to{background-position:-200% 0}}
-.sect{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:52px 0 4px;flex-wrap:wrap}
-.sect h2{font-size:clamp(28px,4.5vw,40px);margin:0;letter-spacing:-.035em}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(20px) saturate(1.5);background:rgba(6,8,9,.78);border-bottom:1px solid var(--line)}
+.navin{max-width:1220px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:13px}
+.logo{width:38px;height:38px;border-radius:11px;object-fit:cover;border:1px solid rgba(253,206,0,.4);box-shadow:0 0 0 4px rgba(253,206,0,.06),0 10px 28px rgba(0,0,0,.5)}
+.brand{font-weight:900;font-size:18px;letter-spacing:-.03em;line-height:1}
+.brand span{color:var(--y)}
+.brand small{display:block;margin-top:3px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.28em;color:var(--dim);font-weight:700}
+.navlinks{margin-left:auto;display:flex;gap:4px;align-items:center}
+.navlinks a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:10px;transition:.2s}
+.navlinks a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mint);border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.07);padding:7px 12px;border-radius:99px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.45)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+main{max-width:1220px;margin:auto;padding:0 20px 96px}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:72px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--y);text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--y)}
+h1{font-size:clamp(46px,6.4vw,82px);line-height:.99;letter-spacing:-.05em;font-weight:900;margin:22px 0 0}
+h1 .grad{background:linear-gradient(94deg,#fff 8%,var(--y) 58%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mut);font-size:17.5px;line-height:1.68;max-width:560px;margin:24px 0 0}
+.lede b{color:var(--ink);font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--y),var(--amber));color:#171200;text-decoration:none;border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:14.5px;cursor:pointer;transition:.22s;box-shadow:0 14px 34px rgba(253,206,0,.22)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(253,206,0,.3)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(253,206,0,.55);color:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.025);backdrop-filter:blur(12px);max-width:580px}
+.stats div{padding:16px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:21px;letter-spacing:-.03em}
+.stats b em{font-style:normal;color:var(--y)}
+.stats span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+/* phone */
+.phonewrap{position:relative;display:flex;justify-content:center}
+.phonewrap::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(253,206,0,.22),transparent 65%);filter:blur(30px);top:8%}
+.phone{position:relative;width:min(348px,88vw);border-radius:46px;padding:11px;background:linear-gradient(160deg,#2a2f36,#0c0e11 55%);border:1px solid rgba(255,255,255,.16);box-shadow:0 50px 110px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(1.6deg);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.phone:hover{transform:rotate(0) translateY(-6px)}
+.screen{border-radius:37px;overflow:hidden;background:linear-gradient(180deg,#0d1117,#080a0d 60%);border:1px solid rgba(255,255,255,.07);padding:20px 20px 16px;min-height:600px;display:flex;flex-direction:column}
+.notch{width:104px;height:24px;background:#000;border-radius:99px;margin:-8px auto 16px;border:1px solid rgba(255,255,255,.06)}
+.p-top{display:flex;align-items:center;gap:10px}
+.p-top img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.p-top b{font-size:14.5px;letter-spacing:-.02em}.p-top b span{color:var(--y)}
+.p-top small{display:block;color:var(--dim);font-size:11px}
+.p-net{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:var(--mint);border:1px solid rgba(61,220,151,.35);padding:5px 8px;border-radius:99px}
+.p-bal{margin-top:28px}
+.p-bal>span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.p-bal b{display:block;font-size:42px;letter-spacing:-.045em;margin-top:6px}
+.p-bal b small{font-size:15px;color:var(--y);letter-spacing:0}
+.p-bal em{font-style:normal;color:var(--mint);font-size:12.5px;font-weight:700}
+.p-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0 6px}
+.p-actions div{text-align:center;font-size:11px;color:var(--mut);font-weight:600}
+.p-actions i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 7px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-style:normal}
+.p-actions i svg{width:19px;height:19px;stroke:var(--y)}
+.p-sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.p-sec b{font-size:14px}.p-sec span{font-size:11.5px;color:var(--y);font-weight:700}
+.p-pocket{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:17px;padding:14px 15px;margin-bottom:10px}
+.p-pocket .row{display:flex;align-items:center;gap:11px}
+.p-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(253,206,0,.1);border:1px solid rgba(253,206,0,.28);flex:none}
+.p-ic svg{width:17px;height:17px;stroke:var(--y)}
+.p-pocket b{font-size:13.5px;display:block}
+.p-pocket small{color:var(--dim);font-size:11.5px}
+.p-pocket .amt{margin-left:auto;text-align:right;font-weight:800;font-size:14px;white-space:nowrap;padding-left:10px}
+.p-pocket .amt small{display:block;color:var(--dim);font-weight:600}
+.p-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px}
+.p-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--y),var(--amber))}
+.p-lock{display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px 14px;border-radius:15px;background:rgba(61,220,151,.07);border:1px solid rgba(61,220,151,.25);font-size:12px;color:#b9f4da;line-height:1.5}
+.p-lock svg{width:16px;height:16px;stroke:var(--mint);flex:none}
+.p-nav{margin-top:auto;display:flex;justify-content:space-around;padding-top:16px;border-top:1px solid var(--line)}
+.p-nav span{display:grid;place-items:center;gap:4px;font-size:9.5px;color:var(--dim);font-weight:700}
+.p-nav svg{width:19px;height:19px;stroke:currentColor}
+.p-nav .on{color:var(--y)}
+.floatcard{position:absolute;z-index:2;background:rgba(13,17,23,.88);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:13px 16px;box-shadow:0 26px 60px rgba(0,0,0,.55);animation:floaty 6s ease-in-out infinite}
+.floatcard b{display:block;font-size:14px}.floatcard span{font-size:11.5px;color:var(--mut)}
+.floatcard.a{left:-58px;top:24%}
+.floatcard.b{right:-34px;bottom:12%;animation-delay:-3s}
+.floatcard .tag2{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;color:var(--y);text-transform:uppercase}
+@keyframes floaty{50%{transform:translateY(-11px)}}
+/* ---------- sections ---------- */
+.sect{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:76px 0 20px;flex-wrap:wrap}
+.sect .kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--y);text-transform:uppercase;font-weight:700}
+.sect h2{font-size:clamp(30px,4.4vw,44px);margin:10px 0 0;letter-spacing:-.04em;line-height:1.05}
 .sect h2 span{color:var(--y)}
+.sect p{color:var(--mut);max-width:440px;line-height:1.65;margin:0;font-size:14.5px}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(253,206,0,.1),transparent 46%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-3px);border-color:rgba(253,206,0,.4);box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.card:hover::before{opacity:1}
+.card h2{margin:0 0 7px;font-size:18px;letter-spacing:-.02em}
+.card h3{margin:0;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.muted{color:var(--mut);font-size:14px;line-height:1.65}
+.dash{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:16px}
+.big{font-size:clamp(40px,5vw,56px);font-weight:900;letter-spacing:-.045em;line-height:1.04;margin:12px 0 4px}
+.big small{font-size:16px;color:var(--y);letter-spacing:0}
+.delta{color:var(--mint);font-weight:700;font-size:13px}
+#spark{width:100%;height:88px;display:block;margin-top:14px}
+.ringwrap{display:flex;align-items:center;gap:20px;margin-top:18px}
+.ring{transform:rotate(-90deg);flex:none}
+.ring .track{stroke:rgba(255,255,255,.08)}
+.ring .prog{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)}
+.ringnum{font-size:36px;font-weight:900;letter-spacing:-.04em}
+.legend{display:grid;gap:10px;font-size:13.5px;min-width:0}
+.legend div{display:flex;align-items:center;gap:9px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend b{margin-left:auto;color:var(--ink);padding-left:14px}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(308px,1fr));gap:16px}
+input,select{width:100%;padding:13px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.42);color:#fff;margin:7px 0;font-size:14.5px;font-family:inherit;outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--y);box-shadow:0 0 0 4px rgba(253,206,0,.13)}
+button{background:linear-gradient(135deg,var(--y),var(--amber));color:#171200;border:0;border-radius:13px;padding:12px 18px;font-weight:800;cursor:pointer;margin:7px 5px 2px 0;font-size:13.5px;font-family:inherit;transition:.2s;box-shadow:0 10px 26px rgba(253,206,0,.16)}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button.ghost{background:rgba(255,255,255,.04);color:var(--y);border:1px solid rgba(253,206,0,.45);box-shadow:none}
+button.ghost:hover{background:rgba(253,206,0,.09)}
+.amt{font-size:29px;font-weight:900;letter-spacing:-.035em;margin:8px 0}
+.bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:14px 0 9px}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--y),var(--amber));transition:width 1s cubic-bezier(.22,1,.36,1)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:var(--glass);border:1px solid var(--line);color:var(--mut);box-shadow:none;padding:9px 15px;border-radius:99px;margin:0}
+.chip{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);box-shadow:none;padding:9px 16px;border-radius:99px;margin:0}
 .chip.on{background:var(--y);color:#111;border-color:var(--y)}
-.pocket{animation:rise .55s both}
-.phead{display:flex;align-items:center;gap:12px}
-.picon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#fdce0026,#ffffff0a);border:1px solid #fdce0038;flex:none}
-.pname{font-weight:850;font-size:17px;overflow-wrap:anywhere}
-.tag{margin-left:auto;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--y);border:1px solid #fdce0055;padding:5px 9px;border-radius:99px;white-space:nowrap}
-.tag.allowance{color:#7ee787;border-color:#7ee78755}.tag.free{color:#8ab8ff;border-color:#8ab8ff55}
-.mini{display:flex;align-items:center;gap:14px}
+.pocket{animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.phead{display:flex;align-items:center;gap:13px}
+.picon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(253,206,0,.16),rgba(255,255,255,.03));border:1px solid rgba(253,206,0,.3);flex:none}
+.picon svg{width:21px;height:21px;stroke:var(--y)}
+.pname{font-weight:800;font-size:16.5px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.psub{color:var(--dim);font-size:12px;margin-top:2px}
+.tag{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--y);border:1px solid rgba(253,206,0,.4);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.tag.allowance{color:var(--mint);border-color:rgba(61,220,151,.4)}
+.tag.free{color:var(--blue);border-color:rgba(110,168,255,.4)}
+.mini{display:flex;align-items:center;gap:16px;margin-top:18px}
 .miniring{flex:none;transform:rotate(-90deg)}
-.miniring .track{stroke:rgba(255,255,255,.09)}
+.miniring .track{stroke:rgba(255,255,255,.08)}
 .miniring .prog{stroke:var(--y);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
-.activity{display:grid;gap:0;margin-top:8px}
-.act{display:flex;gap:13px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.07);align-items:center;animation:rise .45s both}
+.activity{display:grid}
+.act{display:flex;gap:14px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.07);align-items:center;animation:rise .45s both}
 .act:last-child{border-bottom:0}
-.act .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#fdce0016;border:1px solid #fdce0030;flex:none}
-.act b{display:block;font-size:14px}.act span{color:var(--mut);font-size:12.5px}
-.act .val{margin-left:auto;font-weight:900;color:#7ee787;white-space:nowrap}
-.act .val.out{color:#ff9d7a}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:rgba(18,24,34,.92);backdrop-filter:blur(16px);border:1px solid var(--y);padding:14px 20px;border-radius:16px;max-width:92vw;z-index:99;font-weight:700;transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.act .ic{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:rgba(253,206,0,.08);border:1px solid rgba(253,206,0,.22);flex:none}
+.act .ic svg{width:17px;height:17px;stroke:var(--y)}
+.act b{display:block;font-size:14px}.act span{color:var(--dim);font-size:12.5px}
+.act .val{margin-left:auto;font-weight:800;color:var(--mint);white-space:nowrap;font-size:14px}
+.act .val.out{color:var(--red)}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px}
+.promise .num{font-family:"JetBrains Mono",monospace;color:var(--y);font-size:12px;font-weight:700;letter-spacing:.2em}
+.promise b{display:block;font-size:17px;letter-spacing:-.02em;margin:14px 0 7px}
+.promise p{margin:0}
+.tpl{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:16px}
+.stepnum{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--y),var(--amber));color:#171200;display:grid;place-items:center;font-weight:900;margin-bottom:16px;font-family:"JetBrains Mono",monospace}
+.steps b{font-size:16.5px;letter-spacing:-.02em}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.honest ul{margin:14px 0 0;padding-left:19px}
+.honest li{color:var(--mut);line-height:1.85;font-size:14px}
+.honest li::marker{color:var(--y)}
+details{border-bottom:1px solid rgba(255,255,255,.08);padding:17px 2px}
+details:last-child{border-bottom:0}
+details summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+details summary::after{content:"+";color:var(--y);font-weight:900}
+details[open ] summary::after{content:"–"}
+details p{color:var(--mut);line-height:1.7;margin:11px 0 0;max-width:760px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,84px);background:rgba(14,18,24,.94);backdrop-filter:blur(16px);border:1px solid rgba(253,206,0,.65);padding:14px 20px;border-radius:15px;max-width:92vw;z-index:99;font-weight:700;font-size:14px;transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 22px 54px rgba(0,0,0,.55)}
 .toast.show{transform:translate(-50%,0)}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:98}
-footer{text-align:center;color:var(--mut);font-size:13.5px;margin-top:64px;line-height:1.8}
-footer b{color:var(--y)}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.22,1,.36,1)}
+footer{margin-top:88px;border-top:1px solid var(--line);padding-top:34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:13px;line-height:1.8}
+footer b{color:var(--ink)}footer .y{color:var(--y)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:900px){.dash{grid-template-columns:1fr 1fr}.dash .hero-card{grid-column:1/-1}}
-@media(max-width:620px){
- .navlinks a{display:none}.live{margin-left:auto}
- .dash{grid-template-columns:1fr}.hero{padding-top:42px}
- .grid{grid-template-columns:1fr}main{padding:0 14px 70px}
- button{padding:13px 16px}.flow b{font-size:12.5px;padding:8px 11px}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:48px;padding-top:52px}.dash{grid-template-columns:1fr 1fr}.dash .hero-card{grid-column:1/-1}.floatcard.a{left:0}.floatcard.b{right:0}}
+@media(max-width:640px){
+ .navlinks a{display:none}.badge{margin-left:auto}
+ main{padding:0 16px 76px}.hero{padding:44px 0 40px}
+ .dash,.grid,.honest{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(3,1fr)}.stats div{padding:13px 12px}.stats b{font-size:17px}
+ .floatcard{display:none}.screen{min-height:560px}
+ .sect{margin-top:60px}
 }
-
-.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px;text-align:left}
-.promise .card{padding:18px}.promise b{font-size:16px}.promise p{margin:6px 0 0}
-.tpl{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
-details{border-bottom:1px solid rgba(255,255,255,.08);padding:15px 2px}details summary{cursor:pointer;font-weight:800}
-details p{color:var(--mut);line-height:1.65}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.stepnum{width:38px;height:38px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-weight:950;margin-bottom:12px}
-.honest{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.honest{grid-template-columns:1fr}}
-.honest li{color:var(--mut);line-height:1.7}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
-<canvas id="stars"></canvas><div class="orb a"></div><div class="orb b"></div><canvas id="confetti"></canvas>
 <nav><div class="navin">
 <img class="logo" src="../assets/nexaforge-logo.png" alt="NexaForge">
-<div class="brand">Lumen<span>Vault</span><small>BY NEXAFORGE</small></div>
-<div class="navlinks"><a href="#dashboard">Dashboard</a><a href="#pockets-sec">Pockets</a><a href="#tools">Tools</a><span class="live"><span class="dot"></span>Stellar testnet</span></div>
-</div></nav>
+<div class="brand">Lumen<span>Vault</span><small>NEXAFORGE</small></div>
+<div class="navlinks">
+<a href="#dashboard">Dashboard</a><a href="#pockets-sec">Pockets</a><a href="#tools">Tools</a><a href="#how">How it works</a>
+<a href="https://github.com/NexaForgeLabs/LumenVault" target="_blank" rel="noopener">GitHub</a>
+<span class="badge"><span class="dot"></span>STELLAR TESTNET</span>
+</div></div></nav>
 <main>
 <section class="hero">
-<span class="pill">✦ Stellar testnet MVP · NexaForge</span>
-<h1>Save in pockets.<br><span class="grad">Spend with permission.</span></h1>
-<div class="typing">Your money <b id="typed">cannot leak.</b><span class="caret"></span></div>
-<p class="sub">Goal pockets that lock until the target is met, allowance pockets with weekly caps for family and team, round-up savings on every spend — enforced by a Soroban vault, cash-out locally via SEP-24 anchors.</p>
-<div class="flow"><b>👛 Wallet</b><i>→</i><b>🎯 Goal pocket</b><i>→</i><b>🔒 Lock / cap</b><i>→</i><b>👨‍👩‍👧 Allowance</b><i>→</i><b>🏦 NGN off-ramp</b></div>
-<div class="ticker"><div id="tick"></div></div>
-<div class="promise">
-<div class="card"><b>👆 Open it with you, not words</b><p class="muted">Passkey-ready design: fingerprint or face approves, no seed phrase to write down and lose. Demo checks your device below.</p></div>
-<div class="card"><b>🔒 Locked means locked</b><p class="muted">Goal pockets refuse early withdrawal — even from you on impulse. Real emergency? Request, wait 24 hours, cancel anytime.</p></div>
-<div class="card"><b>👨‍👩‍👧 Family can add, never take</b><p class="muted">Share a support link for a pocket. People can top it up; only the owner can ever open it.</p></div>
-<div class="card"><b>🧾 Proof, not promises</b><p class="muted">Every action ends with a record you can check, and finished goals earn a shareable certificate.</p></div>
+<div>
+<span class="eyebrow">Savings wallet · Stellar / Soroban</span>
+<h1>Money that<br>follows <span class="grad">your rules.</span></h1>
+<p class="lede">LumenVault splits your money into <b>goal pockets that lock until the target is met</b> and <b>allowance pockets with hard weekly caps</b> for family and team — enforced by a Soroban vault contract, not by willpower.</p>
+<div class="cta">
+<a class="btn" href="#dashboard">Open dashboard
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn ghost" href="#how">How it works</a>
+</div>
+<div class="stats">
+<div><b>40</b><span>Wave issues</span></div>
+<div><b>11<em>/11</em></b><span>Tests passing</span></div>
+<div><b>24<em>h</em></b><span>Emergency wait</span></div>
+</div>
+</div>
+<div class="phonewrap">
+<div class="floatcard a"><span class="tag2">Goal pocket</span><b>Rent · 62% saved</b><span>Locked until 500 USDC</span></div>
+<div class="floatcard b"><span class="tag2">Allowance</span><b>Weekly cap enforced</b><span>Family can add, never take</span></div>
+<div class="phone"><div class="screen">
+<div class="notch"></div>
+<div class="p-top"><img src="../assets/nexaforge-logo.png" alt="">
+<div><b>Lumen<span>Vault</span></b><small>Good evening, Tee</small></div>
+<span class="p-net">TESTNET</span></div>
+<div class="p-bal"><span>Total in pockets</span>
+<b><span id="phoneTotal">0.00</span> <small>USDC</small></b>
+<em id="phoneDelta">Across your pockets</em></div>
+<div class="p-actions">
+<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>Deposit</div>
+<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i>Withdraw</div>
+<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></i>Goals</div>
+<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></i>Activity</div>
+</div>
+<div class="p-sec"><b>Your pockets</b><span>See all</span></div>
+<div id="phonePockets"></div>
+<div class="p-lock">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<span><b>Locked means locked.</b> Early withdrawal is refused on-chain — even from you.</span></div>
+<div class="p-nav">
+<span class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Pockets</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Send</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profile</span>
+</div>
+</div></div>
 </div>
 </section>
 
-<section class="dash reveal" id="dashboard">
+<section class="promise">
+<div class="card reveal"><span class="num">01</span><b>Open it with you, not words</b><p class="muted">Passkey-ready design: fingerprint or face approves. No seed phrase on paper to lose. Check your device below.</p></div>
+<div class="card reveal"><span class="num">02</span><b>Locked means locked</b><p class="muted">Goal pockets refuse early withdrawal. Real emergency: request, wait 24 hours, cancel anytime during the wait.</p></div>
+<div class="card reveal"><span class="num">03</span><b>Family can add, never take</b><p class="muted">Share an add-only support link for a pocket. People top it up; only the owner can ever open it.</p></div>
+<div class="card reveal"><span class="num">04</span><b>Proof, not promises</b><p class="muted">Every action leaves a checkable record. Finished goals earn a downloadable certificate.</p></div>
+</section>
+
+<div class="sect reveal" id="dashboard"><div><span class="kick">01 · Dashboard</span><h2>Your money, <span>at a glance</span></h2></div>
+<p>Live demo state, persisted on this device. The Soroban vault enforces the same lock and cap rules on-chain.</p></div>
+<section class="dash reveal">
 <div class="card hero-card"><h3>Total saved in pockets</h3>
 <div class="big"><span id="total">0.00</span> <small>USDC</small></div>
-<span class="delta" id="delta">▲ demo balance · testnet only</span>
-<svg id="spark" viewBox="0 0 520 86" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdce00" stop-opacity=".38"/><stop offset="1" stop-color="#fdce00" stop-opacity="0"/></linearGradient></defs>
+<span class="delta" id="delta">Demo balance · testnet only</span>
+<svg id="spark" viewBox="0 0 520 88" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdce00" stop-opacity=".34"/><stop offset="1" stop-color="#fdce00" stop-opacity="0"/></linearGradient></defs>
 <path id="sparkArea" fill="url(#sparkFill)"/><path id="sparkLine" fill="none" stroke="#fdce00" stroke-width="3" stroke-linecap="round"/>
-<circle id="sparkDot" r="5" fill="#fdce00" stroke="#05070a" stroke-width="2.5"/></svg>
-<p class="muted" style="margin:4px 0 0">Savings momentum across all pockets</p></div>
-
+<circle id="sparkDot" r="5" fill="#fdce00" stroke="#060809" stroke-width="2.5"/></svg>
+<p class="muted" style="margin:6px 0 0">Savings momentum across all pockets</p></div>
 <div class="card"><h3>Goal progress</h3>
 <div class="ringwrap">
 <svg class="ring" width="118" height="118" viewBox="0 0 118 118">
 <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdce00"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs>
 <circle class="track" cx="59" cy="59" r="50" fill="none" stroke-width="11"/>
 <circle class="prog" id="goalRing" cx="59" cy="59" r="50" fill="none" stroke-width="11" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
-<div><div class="ringnum" id="goalPct">0%</div><p class="muted" id="goalTxt" style="margin:2px 0">of goal targets reached</p></div>
+<div><div class="ringnum" id="goalPct">0%</div><p class="muted" id="goalTxt" style="margin:4px 0 0">of goal targets reached</p></div>
 </div></div>
-
 <div class="card"><h3>Pocket allocation</h3>
 <div class="ringwrap">
 <svg width="118" height="118" viewBox="0 0 118 118" id="donut" aria-hidden="true"></svg>
-<div class="legend" id="legend" style="margin:0"></div>
+<div class="legend" id="legend"></div>
 </div></div>
 </section>
 
-<div class="sect reveal" id="pockets-sec"><h2>Your <span>pockets</span></h2>
+<div class="sect reveal" id="pockets-sec"><div><span class="kick">02 · Pockets</span><h2>Every naira <span>has a job</span></h2></div>
 <div class="chips" id="chips">
-<button class="chip on" data-f="all">All</button><button class="chip" data-f="goal">🎯 Goals</button>
-<button class="chip" data-f="allowance">👨‍👩‍👧 Allowance</button><button class="chip" data-f="free">💸 Free</button>
+<button class="chip on" data-f="all">All pockets</button><button class="chip" data-f="goal">Goals</button>
+<button class="chip" data-f="allowance">Allowance</button><button class="chip" data-f="free">Free spend</button>
 </div></div>
 <section class="grid" id="pockets"></section>
 
-<div class="sect reveal" id="tools"><h2>Vault <span>tools</span></h2></div>
+<div class="sect reveal" id="tools"><div><span class="kick">03 · Vault tools</span><h2>Stellar, <span>wired in</span></h2></div>
+<p>Real testnet reads: Horizon balances, trustlines, Friendbot funding and federation lookup. Signing flows are labelled roadmap, never faked.</p></div>
 <section class="grid">
-<div class="card reveal"><h2>🌐 Stellar testnet account</h2><p class="muted">Paste a testnet public key (G…). Never a secret key.</p><input id="pub" placeholder="G… public key" autocomplete="off" spellcheck="false"><button onclick="checkAccount()">Check balances + trustlines</button><button class="ghost" onclick="fund()">Friendbot fund</button><div id="acct" class="muted">Not checked yet.</div></div>
-<div class="card reveal"><h2>➕ Create pocket</h2><input id="pname" placeholder="Name e.g. Rent" maxlength="60"><select id="pkind"><option value="goal">🎯 Goal (lock until target)</option><option value="allowance">👨‍👩‍👧 Allowance (weekly cap)</option><option value="free">💸 Free spend</option></select><input id="ptarget" type="number" min="0" placeholder="Target / cap (USDC)"><button onclick="addPocket()">Create pocket</button><p class="muted">Demo persists locally; the Soroban vault enforces locks/caps on-chain.</p></div>
-<div class="card reveal"><h2>🪙 Round-up savings</h2><p class="muted">Spend 12.30 → save 0.70 into your first pocket.</p><input id="spend" type="number" step="0.01" min="0" value="12.30"><button onclick="roundup()">Round up</button><div id="round" class="amt"></div></div>
-<div class="card reveal"><h2>🧭 Federation lookup</h2><p class="muted">Resolve a human address like <b>tee*example.com</b> to an account.</p><input id="fed" placeholder="name*domain.tld" autocomplete="off" spellcheck="false"><button onclick="fedLookup()">Resolve</button><div id="fedout" class="muted" style="overflow-wrap:anywhere"></div></div>
-<div class="card reveal"><h2>🏦 NGN off-ramp</h2><p class="muted">SEP-24 anchor cash-out preview — roadmap demo, no real money.</p><input id="offamt" type="number" min="0" value="25"><button onclick="offramp()">Preview off-ramp</button><div id="offout" class="muted"></div></div>
-<div class="card reveal"><h2>🔗 Trustlines</h2><p class="muted">USDC testnet is checked live above. Adding one needs wallet signing — a Wave issue, not faked here.</p><div id="trust" class="muted">Check an account first.</div></div>
+<div class="card reveal"><h2>Stellar testnet account</h2><p class="muted">Paste a testnet public key (G…). Never a secret key.</p>
+<input id="pub" placeholder="G… public key" autocomplete="off" spellcheck="false">
+<button onclick="checkAccount()">Check balances + trustlines</button><button class="ghost" onclick="fund()">Friendbot fund</button>
+<div id="acct" class="muted">Not checked yet.</div></div>
+<div class="card reveal"><h2>Create pocket</h2>
+<input id="pname" placeholder="Name — e.g. Rent" maxlength="60">
+<select id="pkind"><option value="goal">Goal — lock until target</option><option value="allowance">Allowance — weekly cap</option><option value="free">Free spend</option></select>
+<input id="ptarget" type="number" min="0" placeholder="Target / cap (USDC)">
+<button onclick="addPocket()">Create pocket</button>
+<p class="muted">Demo persists locally; the Soroban vault enforces locks and caps on-chain.</p></div>
+<div class="card reveal"><h2>Round-up savings</h2><p class="muted">Spend 12.30, save the 0.70 difference into your first pocket. Small-small, automatically.</p>
+<input id="spend" type="number" step="0.01" min="0" value="12.30">
+<button onclick="roundup()">Round up</button><div id="round" class="amt"></div></div>
+<div class="card reveal"><h2>Federation lookup</h2><p class="muted">Resolve a human address like <b>tee*example.com</b> to a Stellar account.</p>
+<input id="fed" placeholder="name*domain.tld" autocomplete="off" spellcheck="false">
+<button onclick="fedLookup()">Resolve</button><div id="fedout" class="muted mono" style="overflow-wrap:anywhere;font-size:12.5px"></div></div>
+<div class="card reveal"><h2>NGN off-ramp</h2><p class="muted">SEP-24 anchor cash-out preview. Roadmap demo — no real money moves here.</p>
+<input id="offamt" type="number" min="0" value="25">
+<button onclick="offramp()">Preview off-ramp</button><div id="offout" class="muted"></div></div>
+<div class="card reveal"><h2>Trustlines</h2><p class="muted">USDC testnet trustline is checked live above. Adding one needs wallet signing — an open Wave issue, not faked here.</p>
+<div id="trust" class="muted">Check an account first.</div></div>
 </section>
 
-
-<div class="sect reveal" id="helper"><h2>Save <span>small-small</span></h2></div>
+<div class="sect reveal"><div><span class="kick">04 · Save small-small</span><h2>Templates &amp; <span>save helper</span></h2></div></div>
 <section class="grid">
-<div class="card reveal"><h2>🎯 Start from a template</h2><p class="muted">One tap creates a ready pocket. Edit amounts by depositing as you go.</p><div class="tpl" id="templates"></div></div>
-<div class="card reveal"><h2>🧮 Save helper</h2><p class="muted">Pick a goal and a date — we tell you the weekly amount. Miss a week, the number adjusts.</p>
-<select id="helperPocket"></select><input id="helperDate" type="date"><button onclick="saveHelper()">Calculate weekly save</button><div id="helperOut" class="amt"></div><p class="muted" id="streak"></p></div>
-<div class="card reveal"><h2>👆 Passkey check</h2><p class="muted">Does this device support fingerprint / face passkeys?</p><button onclick="passkeyCheck()">Check this device</button><div id="passkeyOut" class="muted">Not checked yet. Honest note: passkey signing is roadmap here, not faked as live.</div></div>
+<div class="card reveal"><h2>Start from a template</h2><p class="muted">One tap creates a ready pocket with a sensible target.</p><div class="tpl" id="templates"></div></div>
+<div class="card reveal"><h2>Save helper</h2><p class="muted">Pick a goal and a date — we compute the weekly amount. Miss a week, the number adjusts.</p>
+<select id="helperPocket"></select><input id="helperDate" type="date">
+<button onclick="saveHelper()">Calculate weekly save</button><div id="helperOut" class="amt"></div><p class="muted" id="streak"></p></div>
+<div class="card reveal"><h2>Passkey check</h2><p class="muted">Does this device support fingerprint or face passkeys?</p>
+<button onclick="passkeyCheck()">Check this device</button>
+<div id="passkeyOut" class="muted">Not checked yet. Passkey signing is roadmap here, not faked as live.</div></div>
 </section>
 
-<div class="sect reveal"><h2>Family, emergency <span>&amp; proof</span></h2></div>
+<div class="sect reveal"><div><span class="kick">05 · Family &amp; proof</span><h2>Support, emergency <span>&amp; certificates</span></h2></div></div>
 <section class="grid">
-<div class="card reveal"><h2>💛 Family support link</h2><p class="muted">Add-only: anyone with the link can top up a pocket, nobody can withdraw from it.</p>
-<select id="supportPocket"></select><button onclick="supportLink()">Create support link</button><input id="supportOut" readonly placeholder="Your add-only link appears here"><button class="ghost" onclick="copySupport()">Copy link</button></div>
-<div class="card reveal"><h2>🆘 Emergency unlock</h2><p class="muted">Locked goal, real emergency: request now, it opens after a 24-hour wait. Cancel anytime during the wait — pressure-proof by design.</p>
-<select id="emgPocket"></select><button onclick="emgRequest()">Request emergency unlock</button><button class="ghost" onclick="emgCancel()">Cancel request</button><div id="emgOut" class="muted"></div></div>
-<div class="card reveal"><h2>🏆 Goal certificate</h2><p class="muted">Finished a goal? Download proof you saved it and completed it.</p>
-<select id="certPocket"></select><button onclick="certificate()">Download certificate</button><div id="certOut" class="muted"></div></div>
+<div class="card reveal"><h2>Family support link</h2><p class="muted">Add-only: anyone with the link can top up a pocket, nobody can withdraw from it.</p>
+<select id="supportPocket"></select><button onclick="supportLink()">Create support link</button>
+<input id="supportOut" readonly placeholder="Your add-only link appears here">
+<button class="ghost" onclick="copySupport()">Copy link</button></div>
+<div class="card reveal"><h2>Emergency unlock</h2><p class="muted">Locked goal, real emergency: request now, it opens after a 24-hour wait. Cancel anytime — pressure-proof by design.</p>
+<select id="emgPocket"></select>
+<button onclick="emgRequest()">Request emergency unlock</button><button class="ghost" onclick="emgCancel()">Cancel request</button>
+<div id="emgOut" class="muted"></div></div>
+<div class="card reveal"><h2>Goal certificate</h2><p class="muted">Finished a goal? Download proof that you saved it and completed it.</p>
+<select id="certPocket"></select><button onclick="certificate()">Download certificate</button>
+<div id="certOut" class="muted"></div></div>
 </section>
 
-<div class="sect reveal"><h2>Send to <span>people</span></h2></div>
+<div class="sect reveal"><div><span class="kick">06 · Payments</span><h2>Send to <span>people</span></h2></div>
+<p>Names, not long addresses. Fees shown before you confirm, never after.</p></div>
 <section class="grid">
-<div class="card reveal"><h2>📇 Contacts</h2><p class="muted">Save people by name — “Mama”, “Landlord” — instead of pasting long addresses.</p>
-<input id="cname" placeholder="Name e.g. Mama"><input id="caddr" placeholder="G… address or name*domain"><button onclick="addContact()">Save contact</button><div id="contacts" class="muted"></div></div>
-<div class="card reveal"><h2>💸 Send preview</h2><p class="muted">Fee shown before you confirm, never after. Preview only on testnet demo.</p>
-<select id="sendTo"></select><input id="sendAmt" type="number" min="0" value="50"><button onclick="sendPreview()">Preview send</button><div id="sendOut" class="muted"></div></div>
-<div class="card reveal"><h2>📥 Receive</h2><p class="muted">Share a payment request link (SEP-7) or copy your address — receiving is the easy direction.</p>
-<input id="recvAddr" placeholder="Your G… address"><input id="recvAmt" type="number" min="0" value="25"><button onclick="receiveLink()">Create request link</button><input id="recvOut" readonly placeholder="web+stellar:pay?…"></div>
+<div class="card reveal"><h2>Contacts</h2><p class="muted">Save people by name — Mama, Landlord — instead of pasting addresses.</p>
+<input id="cname" placeholder="Name — e.g. Mama"><input id="caddr" placeholder="G… address or name*domain">
+<button onclick="addContact()">Save contact</button><div id="contacts" class="muted"></div></div>
+<div class="card reveal"><h2>Send preview</h2><p class="muted">Network fee shown upfront. Preview only on this testnet demo.</p>
+<select id="sendTo"></select><input id="sendAmt" type="number" min="0" value="50">
+<button onclick="sendPreview()">Preview send</button><div id="sendOut" class="muted"></div></div>
+<div class="card reveal"><h2>Receive</h2><p class="muted">Share a SEP-7 payment request link, or copy your address. Receiving is the easy direction.</p>
+<input id="recvAddr" placeholder="Your G… address"><input id="recvAmt" type="number" min="0" value="25">
+<button onclick="receiveLink()">Create request link</button>
+<input id="recvOut" readonly placeholder="web+stellar:pay?…"></div>
 </section>
 
-<div class="sect reveal"><h2>How it <span>works</span></h2></div>
+<div class="sect reveal" id="how"><div><span class="kick">07 · How it works</span><h2>Four steps to <span>discipline</span></h2></div></div>
 <section class="steps">
-<div class="card reveal"><div class="stepnum">1</div><b>Create your vault</b><p class="muted">Passkey-ready, non-custodial. No 12 words on paper to hide and pray over.</p></div>
-<div class="card reveal"><div class="stepnum">2</div><b>Split into pockets</b><p class="muted">Rent, school, business, family allowance — each with its own target, lock or weekly cap.</p></div>
-<div class="card reveal"><div class="stepnum">3</div><b>Save small-small</b><p class="muted">Round-ups, weekly helper, family top-ups. The lock stops impulse spending.</p></div>
-<div class="card reveal"><div class="stepnum">4</div><b>Open on your day</b><p class="muted">Target met or date reached: withdraw, cash out locally via SEP-24, keep the certificate.</p></div>
+<div class="card reveal"><div class="stepnum">01</div><b>Create your vault</b><p class="muted">Passkey-ready and non-custodial. No twelve words on paper to hide and pray over.</p></div>
+<div class="card reveal"><div class="stepnum">02</div><b>Split into pockets</b><p class="muted">Rent, school, business, family allowance — each with its own target, lock or weekly cap.</p></div>
+<div class="card reveal"><div class="stepnum">03</div><b>Save small-small</b><p class="muted">Round-ups, the weekly helper, family top-ups. The lock stops impulse spending.</p></div>
+<div class="card reveal"><div class="stepnum">04</div><b>Open on your day</b><p class="muted">Target met or date reached: withdraw, cash out locally via SEP-24, keep the certificate.</p></div>
 </section>
 
-<div class="sect reveal"><h2>Honest <span>notes</span></h2></div>
+<div class="sect reveal"><div><span class="kick">08 · Honest notes</span><h2>Enforced vs <span>not yet</span></h2></div></div>
 <section class="honest">
-<div class="card reveal"><h2>✅ Enforced by design</h2><ul><li>Goal lock refuses early withdrawal</li><li>Allowance weekly cap is a hard ceiling</li><li>Support links are add-only</li><li>Emergency unlock waits 24h, cancelable</li><li>Auto-save uses a capped, expiring allowance — never your whole wallet</li></ul></div>
-<div class="card reveal"><h2>⚠️ Not yet / limits</h2><ul><li>Stellar testnet only, test money, unaudited</li><li>Passkey + guardian recovery: roadmap, device check above</li><li>NGN cash-out needs a licensed anchor partner</li><li>Stellar balances are public on the explorer</li><li>Round-ups are demo until linked to real spending</li></ul></div>
+<div class="card reveal"><h2>Enforced by design</h2><ul>
+<li>Goal lock refuses early withdrawal</li>
+<li>Allowance weekly cap is a hard ceiling</li>
+<li>Support links are add-only</li>
+<li>Emergency unlock waits 24 hours, cancelable</li>
+<li>Auto-save uses a capped, expiring allowance — never your whole wallet</li></ul></div>
+<div class="card reveal"><h2>Not yet / limits</h2><ul>
+<li>Stellar testnet only, test money, unaudited</li>
+<li>Passkey and guardian recovery: roadmap, device check above</li>
+<li>NGN cash-out needs a licensed anchor partner</li>
+<li>Stellar balances are public on the explorer</li>
+<li>Round-ups are demo until linked to real spending</li></ul></div>
 </section>
 
-<div class="sect reveal"><h2>Questions, <span>answered plainly</span></h2></div>
+<div class="sect reveal"><div><span class="kick">09 · FAQ</span><h2>Answered <span>plainly</span></h2></div></div>
 <section class="card reveal">
 <details><summary>Can family steal from my pocket?</summary><p>No. Support links only put money in. Opening a pocket is owner-only.</p></details>
 <details><summary>Can I open a locked goal early?</summary><p>Not on impulse. Emergency unlock makes you wait 24 hours, and you can cancel during the wait.</p></details>
@@ -247,96 +396,126 @@ details p{color:var(--mut);line-height:1.65}
 <details><summary>What is a capped auto-save?</summary><p>Like giving a trusted person small cash for one errand, not your house key: a weekly limit, an expiry, revoke anytime.</p></details>
 </section>
 
-<div class="sect reveal"><h2>Recent <span>activity</span></h2></div>
+<div class="sect reveal"><div><span class="kick">10 · Activity</span><h2>Recent <span>activity</span></h2></div></div>
 <section class="card reveal"><div class="activity" id="activity"></div></section>
 
-<footer><b>LumenVault</b> by NexaForge · Stellar testnet only · Unaudited<br>Keys never leave your device · Save in pockets, spend with permission</footer>
-</main><div class="toast" id="toast" role="status"></div>
+<footer>
+<div><b>Lumen<span class="y">Vault</span></b> by NexaForge<br>Stellar testnet only · Unaudited · Keys never leave your device</div>
+<div class="mono" style="font-size:11px;letter-spacing:.14em">SAVE IN POCKETS · SPEND WITH PERMISSION</div>
+</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cleanName=s=>String(s).replace(/^[^A-Za-z0-9]+/,'').trim()||'Pocket';
 let toastTimer;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4200)}
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS={
+ goal:svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
+ allowance:svg('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c1.2-3.4 3.6-5 6-5s4.8 1.6 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.4.8 2.3 2.3 2.8 4.6"/>'),
+ free:svg('<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>'),
+ lock:svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+ down:svg('<path d="M12 4v13M6 12l6 6 6-6M5 21h14"/>'),
+ up:svg('<path d="M12 20V7M6 12l6-6 6 6M5 3h14"/>'),
+ round:svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/>'),
+ plus:svg('<path d="M12 5v14M5 12h14"/>'),
+ check:svg('<path d="M4.5 12.5l5 5L19.5 7"/>'),
+ alert:svg('<path d="M12 4L2.8 20h18.4L12 4zM12 10v4.5M12 17.4v.1"/>')};
 let pockets=JSON.parse(localStorage.getItem('lv-pockets')||'null')||[
- {name:'🏠 Rent',kind:'goal',target:500,balance:310},
- {name:'🎓 School fees',kind:'goal',target:300,balance:105},
- {name:"👩 Mum's allowance",kind:'allowance',target:50,balance:50,drawn:18},
- {name:'💸 Free spend',kind:'free',target:0,balance:42.5}];
+ {name:'Rent',kind:'goal',target:500,balance:310},
+ {name:'School fees',kind:'goal',target:300,balance:105},
+ {name:"Mum's allowance",kind:'allowance',target:50,balance:50,drawn:18},
+ {name:'Free spend',kind:'free',target:0,balance:42.5}];
+pockets.forEach(p=>p.name=cleanName(p.name));
 let activity=JSON.parse(localStorage.getItem('lv-activity')||'null')||[
- {ic:'🎯',t:'Rent pocket deposit',s:'Goal pocket · locked until target',v:'+40.00'},
- {ic:'👨‍👩‍👧',t:"Mum's allowance drawn",s:'Weekly cap 50 USDC',v:'-10.00'},
- {ic:'🪙',t:'Round-up saved',s:'Spend 12.30 → saved 0.70',v:'+0.70'},
- {ic:'🎓',t:'School fees deposit',s:'Goal pocket · locked until target',v:'+25.00'}];
-let filter='all', shownTotal=0;
-const COLORS=['#fdce00','#ff9d00','#7ee787','#8ab8ff','#ff7ab8','#b48aff'];
-const ICONS={goal:'🎯',allowance:'👨‍👩‍👧',free:'💸'};
+ {ic:'down',t:'Rent pocket deposit',s:'Goal pocket · locked until target',v:'+40.00'},
+ {ic:'up',t:"Mum's allowance drawn",s:'Weekly cap 50 USDC',v:'-10.00'},
+ {ic:'round',t:'Round-up saved',s:'Spend 12.30, saved 0.70',v:'+0.70'},
+ {ic:'down',t:'School fees deposit',s:'Goal pocket · locked until target',v:'+25.00'}];
+activity.forEach(a=>{if(!ICONS[a.ic])a.ic='down';a.t=cleanName(a.t)});
+let filter='all',shownTotal=0;
+const COLORS=['#fdce00','#ff9d00','#3ddc97','#6ea8ff','#ff7ab8','#b48aff'];
 function log(ic,t,s,v){activity.unshift({ic,t,s,v});activity=activity.slice(0,8);localStorage.setItem('lv-activity',JSON.stringify(activity))}
-function save(){localStorage.setItem('lv-pockets',JSON.stringify(pockets));render();if(typeof syncSelects==='function')syncSelects()}
+function save(){localStorage.setItem('lv-pockets',JSON.stringify(pockets));render();syncSelects()}
 function countUp(el,to){const from=shownTotal,t0=performance.now();
- (function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(2);if(k<1)requestAnimationFrame(step)})(t0);shownTotal=to}
-function spark(total){const pts=Array.from({length:14},(_,i)=>{const k=i/13;return[8+k*504,74-k*52-Math.sin(k*9+total)*7-k*k*8]});
+ (function step(t){const k=Math.min(1,(t-t0)/850),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(2);if(k<1)requestAnimationFrame(step)})(t0);shownTotal=to}
+function spark(total){const pts=Array.from({length:14},(_,i)=>{const k=i/13;return[8+k*504,76-k*54-Math.sin(k*9+total)*6-k*k*7]});
  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
  $('sparkLine').setAttribute('d',line);
- $('sparkArea').setAttribute('d',line+' L512 86 L8 86 Z');
- const last=pts[pts.length-1];$('sparkDot').setAttribute('cx',last[0]);$('sparkDot').setAttribute('cy',last[1]);
- const L=$('sparkLine'),len=L.getTotalLength();L.style.strokeDasharray=len;L.style.strokeDashoffset=len;
- requestAnimationFrame(()=>{L.style.transition='stroke-dashoffset 1.2s ease';L.style.strokeDashoffset=0})}
+ $('sparkArea').setAttribute('d',line+' L512 88 L8 88 Z');
+ const last=pts[pts.length-1];$('sparkDot').setAttribute('cx',last[0]);$('sparkDot').setAttribute('cy',last[1])}
 function donut(){const total=pockets.reduce((a,p)=>a+p.balance,0)||1;let acc=0;
  $('donut').innerHTML='<circle cx="59" cy="59" r="46" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="15"/>'+pockets.slice(0,6).map((p,i)=>{
   const frac=p.balance/total,start=acc;acc+=frac;const C=2*Math.PI*46;
-  return `<circle cx="59" cy="59" r="46" fill="none" stroke="${COLORS[i%6]}" stroke-width="15" stroke-dasharray="${Math.max(0,frac*C-3)} ${C}" stroke-dashoffset="${-start*C}" transform="rotate(-90 59 59)" style="transition:stroke-dasharray 1s,stroke-dashoffset 1s"/>`}).join('')+
-  `<text x="59" y="56" text-anchor="middle" fill="#f7f9fc" font-size="17" font-weight="900">${pockets.length}</text><text x="59" y="73" text-anchor="middle" fill="#9aa7b8" font-size="10.5">pockets</text>`;
- $('legend').innerHTML=pockets.slice(0,5).map((p,i)=>`<div><span class="sw" style="background:${COLORS[i%6]}"></span>${esc(p.name.replace(/^\S+\s/,''))}<b>${Math.round(p.balance/total*100)}%</b></div>`).join('')}
-function dashboard(){const total=pockets.reduce((a,p)=>a+p.balance,0);countUp($('total'),total);spark(total);donut();
+  return `<circle cx="59" cy="59" r="46" fill="none" stroke="${COLORS[i%6]}" stroke-width="15" stroke-dasharray="${Math.max(0,frac*C-3)} ${C}" stroke-dashoffset="${-start*C}" transform="rotate(-90 59 59)"/>`}).join('')+
+  `<text x="59" y="56" text-anchor="middle" fill="#f4f6f8" font-size="18" font-weight="900">${pockets.length}</text><text x="59" y="74" text-anchor="middle" fill="#667085" font-size="10.5">pockets</text>`;
+ $('legend').innerHTML=pockets.slice(0,5).map((p,i)=>`<div><span class="sw" style="background:${COLORS[i%6]}"></span>${esc(p.name)}<b>${Math.round(p.balance/total*100)}%</b></div>`).join('')}
+function phoneSync(total){
+ $('phoneTotal').textContent=total.toFixed(2);
+ $('phoneDelta').textContent=`Across ${pockets.length} pockets · testnet`;
+ $('phonePockets').innerHTML=pockets.slice(0,3).map(p=>{const pct=p.target?Math.min(100,Math.round(p.balance/p.target*100)):100;
+  const sub=p.kind==='goal'?(p.balance>=p.target?'Target met · unlocked':'Locked until '+p.target+' USDC')
+   :p.kind==='allowance'?`Weekly cap ${p.target} · drawn ${p.drawn||0}`:'Spend anytime';
+  return `<div class="p-pocket"><div class="row"><div class="p-ic">${ICONS[p.kind]||ICONS.free}</div>
+   <div><b>${esc(p.name)}</b><small>${sub}</small></div>
+   <div class="amt">${p.balance.toFixed(2)}<small>USDC${p.target?' · '+pct+'%':''}</small></div></div>
+   ${p.target?`<div class="p-bar"><i style="width:${pct}%"></i></div>`:''}</div>`}).join('')}
+function dashboard(){const total=pockets.reduce((a,p)=>a+p.balance,0);countUp($('total'),total);spark(total);donut();phoneSync(total);
  const goals=pockets.filter(p=>p.kind==='goal'&&p.target>0);
  const gt=goals.reduce((a,p)=>a+p.target,0),gb=goals.reduce((a,p)=>a+Math.min(p.balance,p.target),0);
  const pct=gt?Math.round(gb/gt*100):100;
  $('goalPct').textContent=pct+'%';
- $('goalTxt').textContent=gt?`${gb.toFixed(0)} of ${gt.toFixed(0)} USDC across ${goals.length} goal${goals.length>1?'s':''}`:'no goal pockets yet';
+ $('goalTxt').textContent=gt?`${gb.toFixed(0)} of ${gt.toFixed(0)} USDC across ${goals.length} goal${goals.length>1?'s':''}`:'No goal pockets yet';
  requestAnimationFrame(()=>{$('goalRing').style.strokeDashoffset=314.16*(1-pct/100)});
- $('delta').textContent=`▲ ${pockets.length} pockets · ${pockets.filter(p=>p.kind==='goal'&&p.balance<p.target).length} locked · demo testnet`}
+ $('delta').textContent=`${pockets.length} pockets · ${pockets.filter(p=>p.kind==='goal'&&p.balance<p.target).length} locked · demo testnet`}
 function render(){dashboard();
  const list=pockets.map((p,i)=>({...p,i})).filter(p=>filter==='all'||p.kind===filter);
  $('pockets').innerHTML=list.length?list.map((p,n)=>{const pct=p.target?Math.min(100,Math.round(p.balance/p.target*100)):100;
   const C=2*Math.PI*26;
-  return `<div class="card pocket" style="animation-delay:${n*70}ms">
-  <div class="phead"><div class="picon">${ICONS[p.kind]||'👛'}</div><div class="pname">${esc(p.name)}</div><span class="tag ${p.kind}">${p.kind}</span></div>
-  <div class="mini" style="margin-top:14px">
+  const status=p.target?(p.kind==='allowance'?`${pct}% of ${p.target} weekly cap · drawn ${p.drawn||0}`
+    :`${pct}% of ${p.target} target · ${p.balance>=p.target?'unlocked':'locked until met'}`):'Spend anytime';
+  return `<div class="card pocket" style="animation-delay:${n*60}ms">
+  <div class="phead"><div class="picon">${ICONS[p.kind]||ICONS.free}</div>
+  <div><div class="pname">${esc(p.name)}</div><div class="psub">${p.kind==='goal'?'Goal pocket':p.kind==='allowance'?'Allowance pocket':'Free pocket'}</div></div>
+  <span class="tag ${p.kind}">${p.kind}</span></div>
+  <div class="mini">
    <svg class="miniring" width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="26" fill="none" stroke-width="6"/>
    <circle class="prog" cx="32" cy="32" r="26" fill="none" stroke-width="6" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg>
    <div><div class="amt" style="margin:0">${p.balance.toFixed(2)} <small style="font-size:13px;color:var(--y)">USDC</small></div>
-   <div class="muted">${p.target?`${pct}% of ${p.target} ${p.kind==='allowance'?'weekly cap · drawn '+(p.drawn||0):'target · '+(p.balance>=p.target?'✅ unlocked':'🔒 locked until met')}`:'spend anytime'}</div></div>
+   <div class="muted">${status}</div></div>
   </div>
   ${p.target?`<div class="bar"><div class="fill" style="width:${pct}%"></div></div>`:''}
-  <button onclick="dep(${p.i})">+10 deposit</button><button class="ghost" onclick="wd(${p.i})">Withdraw 10</button></div>`}).join('')
+  <button onclick="dep(${p.i})">Deposit 10</button><button class="ghost" onclick="wd(${p.i})">Withdraw 10</button></div>`}).join('')
   :'<div class="card muted">No pockets in this view yet — create one below.</div>';
- $('activity').innerHTML=activity.map((a,n)=>`<div class="act" style="animation-delay:${n*60}ms"><div class="ic">${a.ic}</div><div><b>${esc(a.t)}</b><span>${esc(a.s)}</span></div><div class="val ${a.v.startsWith('-')?'out':''}">${esc(a.v)} USDC</div></div>`).join('');
+ $('activity').innerHTML=activity.map((a,n)=>`<div class="act" style="animation-delay:${n*50}ms"><div class="ic">${ICONS[a.ic]||ICONS.down}</div><div><b>${esc(a.t)}</b><span>${esc(a.s)}</span></div><div class="val ${a.v.startsWith('-')?'out':''}">${esc(a.v)} USDC</div></div>`).join('');
  bindGlow()}
-function dep(i){pockets[i].balance+=10;log('⬇️',pockets[i].name+' deposit','Demo deposit · testnet','+10.00');save();burst();toast('Deposited 10 USDC (demo)')}
+function dep(i){pockets[i].balance+=10;log('down',pockets[i].name+' deposit','Demo deposit · testnet','+10.00');save();toast('Deposited 10 USDC (demo)')}
 function wd(i){const p=pockets[i];
- if(p.kind==='goal'&&p.balance<p.target)return toast('🔒 Locked until target met — that is the point');
- if(p.kind==='allowance'&&(p.drawn||0)+10>p.target)return toast('⛔ Weekly cap exceeded');
+ if(p.kind==='goal'&&p.balance<p.target)return toast('Locked until target met — that is the point');
+ if(p.kind==='allowance'&&(p.drawn||0)+10>p.target)return toast('Weekly cap exceeded');
  if(p.balance<10)return toast('Insufficient balance');
- p.balance-=10;p.drawn=(p.drawn||0)+10;log('⬆️',p.name+' withdrawal','Demo withdrawal · testnet','-10.00');save();toast('Withdrawn 10 USDC (demo)')}
-function addPocket(){const n=$('pname').value.trim();if(!n)return toast('Name required');
+ p.balance-=10;p.drawn=(p.drawn||0)+10;log('up',p.name+' withdrawal','Demo withdrawal · testnet','-10.00');save();toast('Withdrawn 10 USDC (demo)')}
+function addPocket(){const n=cleanName($('pname').value);if(!$('pname').value.trim())return toast('Name required');
  const kind=$('pkind').value;pockets.push({name:n,kind,target:Math.max(0,+$('ptarget').value||0),balance:0,drawn:0});
- log(ICONS[kind],'Pocket created',n+' · '+kind,'+0.00');$('pname').value='';$('ptarget').value='';save();burst();toast('Pocket created 🎉')}
+ log(kind,'Pocket created',n+' · '+kind,'+0.00');$('pname').value='';$('ptarget').value='';save();toast('Pocket created')}
 function roundup(){const v=Math.max(0,+$('spend').value||0),r=Math.round((Math.ceil(v)-v)*100)/100;
  $('round').textContent=r.toFixed(2)+' USDC saved';
- if(r>0&&pockets[0]){pockets[0].balance+=r;log('🪙','Round-up saved',`Spend ${v.toFixed(2)} → ${pockets[0].name}`,'+'+r.toFixed(2));save();burst()}}
+ if(r>0&&pockets[0]){pockets[0].balance+=r;log('round','Round-up saved',`Spend ${v.toFixed(2)} into ${pockets[0].name}`,'+'+r.toFixed(2));save()}}
 const validG=k=>/^G[A-Z2-7]{55}$/.test(k);
 async function checkAccount(){const k=$('pub').value.trim();if(!validG(k))return toast('Invalid G… public key');
  $('acct').textContent='Checking Horizon testnet…';
  try{const r=await fetch('https://horizon-testnet.stellar.org/accounts/'+k);
-  if(r.status===404){$('acct').textContent='Not funded yet — tap Friendbot fund.';$('trust').textContent='⚠️ Account not funded';return}
+  if(r.status===404){$('acct').textContent='Not funded yet — tap Friendbot fund.';$('trust').textContent='Account not funded yet.';return}
   const a=await r.json(),xlm=a.balances.find(b=>b.asset_type==='native'),
   usdc=a.balances.find(b=>b.asset_code==='USDC'&&b.asset_issuer==='GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5');
   $('acct').innerHTML=`XLM: <b>${esc(xlm?xlm.balance:'0')}</b><br>USDC: <b>${esc(usdc?usdc.balance:'no trustline')}</b>`;
-  $('trust').textContent=usdc?`✅ USDC trustline active · limit ${usdc.limit}`:'⚠️ No USDC trustline yet';
-  toast('Account checked on Horizon ✅')}catch(e){$('acct').textContent='Horizon unreachable: '+e.message}}
+  $('trust').textContent=usdc?`USDC trustline active · limit ${usdc.limit}`:'No USDC trustline yet.';
+  toast('Account checked on Horizon')}catch(e){$('acct').textContent='Horizon unreachable: '+e.message}}
 async function fund(){const k=$('pub').value.trim();if(!validG(k))return toast('Invalid G… public key');
  try{const r=await fetch('https://friendbot.stellar.org/?addr='+encodeURIComponent(k));
-  toast(r.ok?'✅ Friendbot funded your testnet account':'Already funded / rate-limited');if(r.ok)burst();checkAccount()}catch(e){toast(e.message)}}
+  toast(r.ok?'Friendbot funded your testnet account':'Already funded or rate-limited');checkAccount()}catch(e){toast(e.message)}}
 async function fedLookup(){const v=$('fed').value.trim(),m=/^([^*\s]+)\*([a-z0-9.-]+\.[a-z]{2,})$/i.exec(v);
  if(!m)return toast('Expected name*domain.tld');
  $('fedout').textContent='Resolving…';
@@ -345,89 +524,61 @@ async function fedLookup(){const v=$('fed').value.trim(),m=/^([^*\s]+)\*([a-z0-9
   const j=await(await fetch(`${s[1]}?q=${encodeURIComponent(v)}&type=name`)).json();
   $('fedout').textContent=j.account_id||'Not found'}catch(e){$('fedout').textContent='Failed: '+e.message}}
 function offramp(){const v=Math.max(0,+$('offamt').value||0);
- $('offout').innerHTML=`SEP-24 preview: <b>${v} USDC → NGN bank account</b> via anchor interactive flow (roadmap demo, no real money).`}
-/* filter chips */
+ $('offout').innerHTML=`SEP-24 preview: <b>${v} USDC to NGN bank account</b> via anchor interactive flow (roadmap demo, no real money).`}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));filter=b.dataset.f;render()});
-/* cursor glow on cards */
 function bindGlow(){document.querySelectorAll('.card').forEach(c=>{if(c.dataset.glow)return;c.dataset.glow=1;
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
   c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
   c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})})}
-/* typing hero */
-const PHRASES=['cannot leak.','locks itself.','pays family on cap.','rounds up to savings.','cashes out in naira.'];
-let pi=0;setInterval(()=>{pi=(pi+1)%PHRASES.length;const el=$('typed');let n=PHRASES[pi].length;
- const del=setInterval(()=>{el.textContent=PHRASES[pi].slice(0,--n);if(n<=0){clearInterval(del);
-  const type=setInterval(()=>{el.textContent=PHRASES[pi].slice(0,++n);if(n>=PHRASES[pi].length)clearInterval(type)},42)}},20)},3400);
-/* ticker */
-const TICKS=['<b>Stellar</b> testnet live','Goal pockets <b>lock until target</b>','Allowance caps <b>enforced weekly</b>','Round-ups <b>save automatically</b>','SEP-24 <b>NGN off-ramp</b> roadmap','Soroban vault <b>on-chain rules</b>','Keys <b>never leave your device</b>'];
-$('tick').innerHTML=(TICKS.concat(TICKS)).map(t=>`<span>✦ ${t}</span>`).join('');
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-/* starfield */
-const c=$('stars'),x=c.getContext('2d');let W,H;
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-const st=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.7+.3,p:Math.random()*6.28,s:Math.random()*.00022+.00005}));
-(function loop(t){x.clearRect(0,0,W,H);st.forEach(s=>{s.y-=s.s;if(s.y<0)s.y=1;
- x.globalAlpha=.3+.7*Math.abs(Math.sin(t/850+s.p));x.fillStyle=Math.random()>.985?'#fff':'#fdce00';
- x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill()});x.globalAlpha=1;requestAnimationFrame(loop)})(0);
-/* confetti burst */
-const cc=$('confetti'),cx=cc.getContext('2d');let parts=[];
-function burst(){cc.width=innerWidth;cc.height=innerHeight;
- for(let i=0;i<70;i++)parts.push({x:innerWidth/2,y:innerHeight*.72,vx:(Math.random()-.5)*11,vy:-Math.random()*10-4,g:.32,
-  s:Math.random()*7+3,col:COLORS[i%6],r:Math.random()*6.28,vr:(Math.random()-.5)*.3,life:1});
- if(parts.length===70)requestAnimationFrame(confLoop)}
-function confLoop(){cx.clearRect(0,0,cc.width,cc.height);parts=parts.filter(p=>p.life>0);
- parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;p.life-=.012;
-  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.max(0,p.life);
-  cx.fillStyle=p.col;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cx.restore()});
- if(parts.length)requestAnimationFrame(confLoop);else cx.clearRect(0,0,cc.width,cc.height)}
-
-/* --- plain-language savings features --- */
-const TEMPLATES=[['🏠 Rent','goal',500],['🎓 School fees','goal',300],['🏪 Business stock','goal',400],['🆘 Emergency','goal',200],['👩 Family allowance','allowance',50]];
-$('templates').innerHTML=TEMPLATES.map((t,i)=>`<button class="ghost" onclick="useTemplate(${i})">${t[0]} · ${t[2]}</button>`).join('');
-function useTemplate(i){const t=TEMPLATES[i];pockets.push({name:t[0],kind:t[1],target:t[2],balance:0,drawn:0});log('🎯','Template pocket created',t[0],' +0.00'.trim());save();syncSelects();burst();toast(t[0]+' pocket created')}
+const TEMPLATES=[['Rent','goal',500],['School fees','goal',300],['Business stock','goal',400],['Emergency','goal',200],['Family allowance','allowance',50]];
+$('templates').innerHTML=TEMPLATES.map((t,i)=>`<button class="ghost" onclick="useTemplate(${i})">${t[0]} · ${t[2]} USDC</button>`).join('');
+function useTemplate(i){const t=TEMPLATES[i];pockets.push({name:t[0],kind:t[1],target:t[2],balance:0,drawn:0});
+ log(t[1],'Template pocket created',t[0],'+0.00');save();toast(t[0]+' pocket created')}
 function fillSelect(id,filterFn){const el=$(id);if(!el)return;const cur=el.value;
  el.innerHTML=pockets.map((p,i)=>({p,i})).filter(x=>!filterFn||filterFn(x.p)).map(x=>`<option value="${x.i}">${esc(x.p.name)}</option>`).join('')||'<option value="">No pockets</option>';
  if(cur)el.value=cur}
-function syncSelects(){fillSelect('helperPocket',p=>p.kind==='goal');fillSelect('supportPocket');fillSelect('emgPocket',p=>p.kind==='goal');fillSelect('certPocket',p=>p.kind==='goal');
+function syncSelects(){fillSelect('helperPocket',p=>p.kind==='goal');fillSelect('supportPocket');
+ fillSelect('emgPocket',p=>p.kind==='goal');fillSelect('certPocket',p=>p.kind==='goal');
  const cs=JSON.parse(localStorage.getItem('lv-contacts')||'[]');
  $('sendTo').innerHTML=cs.map(c=>`<option>${esc(c.name)}</option>`).join('')||'<option>No contacts yet</option>';
- $('contacts').innerHTML=cs.length?cs.map(c=>`<div>📇 <b>${esc(c.name)}</b> <span style="overflow-wrap:anywhere">${esc(c.addr)}</span></div>`).join(''):'No contacts saved yet.';
- const weeks=JSON.parse(localStorage.getItem('lv-streak')||'0');$('streak').textContent=weeks?`🔥 ${weeks}-week saving streak`:'Deposit weekly to build your streak 🔥'}
+ $('contacts').innerHTML=cs.length?cs.map(c=>`<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><b>${esc(c.name)}</b><br><span class="mono" style="font-size:11.5px;overflow-wrap:anywhere">${esc(c.addr)}</span></div>`).join(''):'No contacts saved yet.';
+ const weeks=JSON.parse(localStorage.getItem('lv-streak')||'0');
+ $('streak').textContent=weeks?`${weeks}-week saving streak — keep going.`:'Deposit weekly to build your saving streak.'}
 function saveHelper(){const p=pockets[+$('helperPocket').value];if(!p)return toast('Create a goal pocket first');
  const d=$('helperDate').value?new Date($('helperDate').value).getTime():Date.now()+10*6048e5;
  const weeks=Math.max(1,Math.ceil((d-Date.now())/6048e5)),rem=Math.max(0,p.target-p.balance);
- $('helperOut').textContent=rem===0?'Goal reached 🎉':(rem/weeks).toFixed(2)+' USDC / week';
+ $('helperOut').textContent=rem===0?'Goal reached':(rem/weeks).toFixed(2)+' USDC / week';
  toast(rem===0?'Already there':`Save ${(rem/weeks).toFixed(2)} USDC weekly for ${weeks} weeks`)}
 async function passkeyCheck(){const out=$('passkeyOut');
  try{const ok=window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
-  out.textContent=ok?'✅ This device supports fingerprint/face passkeys. Passkey signing is roadmap — not faked as live.':'⚠️ No platform passkey authenticator found on this device.'}
- catch(e){out.textContent='⚠️ Passkey check unavailable: '+e.message}}
+  out.textContent=ok?'This device supports fingerprint/face passkeys. Passkey signing is roadmap — not faked as live.':'No platform passkey authenticator found on this device.'}
+ catch(e){out.textContent='Passkey check unavailable: '+e.message}}
 function supportLink(){const p=pockets[+$('supportPocket').value];if(!p)return toast('No pocket selected');
- const link=location.origin+location.pathname+'#support='+encodeURIComponent(p.name);
- $('supportOut').value=link;toast('Add-only support link ready 💛')}
-function copySupport(){if(!$('supportOut').value)supportLink();navigator.clipboard&&navigator.clipboard.writeText($('supportOut').value);toast('Support link copied')}
+ $('supportOut').value=location.origin+location.pathname+'#support='+encodeURIComponent(p.name);
+ toast('Add-only support link ready')}
+function copySupport(){if(!$('supportOut').value)supportLink();
+ if(navigator.clipboard)navigator.clipboard.writeText($('supportOut').value);toast('Support link copied')}
 function emgState(){const p=pockets[+$('emgPocket').value];if(!p){$('emgOut').textContent='';return}
- $('emgOut').textContent=p.emergencyUnlockAt?('⏳ Emergency unlock opens '+new Date(p.emergencyUnlockAt).toLocaleString()+' — cancel anytime before then.'):'No emergency request running.'}
+ $('emgOut').textContent=p.emergencyUnlockAt?('Emergency unlock opens '+new Date(p.emergencyUnlockAt).toLocaleString()+' — cancel anytime before then.'):'No emergency request running.'}
 function emgRequest(){const p=pockets[+$('emgPocket').value];if(!p)return toast('No goal pocket');
- p.emergencyUnlockAt=Date.now()+24*3600e3;save();emgState();toast('🆘 Requested — 24-hour wait started')}
-function emgCancel(){const p=pockets[+$('emgPocket').value];if(!p)return;p.emergencyUnlockAt=0;save();emgState();toast('Emergency unlock cancelled, pocket stays locked 🔒')}
+ p.emergencyUnlockAt=Date.now()+24*3600e3;save();emgState();toast('Requested — 24-hour wait started')}
+function emgCancel(){const p=pockets[+$('emgPocket').value];if(!p)return;p.emergencyUnlockAt=0;save();emgState();toast('Emergency unlock cancelled, pocket stays locked')}
 function certificate(){const p=pockets[+$('certPocket').value];if(!p)return toast('No goal pocket');
  if(!(p.target>0&&p.balance>=p.target)){$('certOut').textContent=`Not yet — ${p.balance.toFixed(2)} of ${p.target} USDC. Keep saving small-small.`;return}
  const txt=`LUMENVAULT GOAL CERTIFICATE\nPocket: ${p.name}\nSaved: ${p.balance.toFixed(2)} USDC (target ${p.target})\nCompleted: ${new Date().toLocaleDateString()}\nStellar testnet demo · NexaForge`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='lumenvault-certificate.txt';a.click();
- $('certOut').textContent='🏆 Certificate downloaded — proof you finished.';burst()}
+ $('certOut').textContent='Certificate downloaded — proof you finished.'}
 function addContact(){const n=$('cname').value.trim(),a=$('caddr').value.trim();if(!n||!a)return toast('Name and address required');
  const cs=JSON.parse(localStorage.getItem('lv-contacts')||'[]');cs.push({name:n,addr:a});
- localStorage.setItem('lv-contacts',JSON.stringify(cs));$('cname').value='';$('caddr').value='';syncSelects();toast('Contact saved 📇')}
+ localStorage.setItem('lv-contacts',JSON.stringify(cs));$('cname').value='';$('caddr').value='';syncSelects();toast('Contact saved')}
 function sendPreview(){const to=$('sendTo').value,amt=Math.max(0,+$('sendAmt').value||0);
- $('sendOut').innerHTML=`To <b>${esc(to)}</b>: <b>${amt.toFixed(2)} USDC</b><br>Network fee shown upfront: <b>0.00001 XLM</b><br>Approval: owner confirmation · then a public proof link. Preview only.`}
+ $('sendOut').innerHTML=`To <b>${esc(to)}</b>: <b>${amt.toFixed(2)} USDC</b><br>Network fee shown upfront: <b>0.00001 XLM</b><br>Owner confirmation, then a public proof link. Preview only.`}
 function receiveLink(){const a=$('recvAddr').value.trim();if(!validG(a))return toast('Enter a valid G… address');
- $('recvOut').value=`web+stellar:pay?destination=${a}&amount=${Math.max(0,+$('recvAmt').value||0)}&asset_code=USDC`;toast('Receive request link ready 📥')}
-syncSelects();emgState();
-
-render();bindGlow();syncSelects();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ $('recvOut').value=`web+stellar:pay?destination=${a}&amount=${Math.max(0,+$('recvAmt').value||0)}&asset_code=USDC`;
+ toast('Receive request link ready')}
+render();bindGlow();syncSelects();emgState();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
 </script></body></html>
