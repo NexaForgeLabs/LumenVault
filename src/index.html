@@ -6,7 +6,15 @@
 <meta name="theme-color" content="#060809">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="../assets/nexaforge-logo.png">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LumenVault">
+<meta property="og:title" content="LumenVault — Money that follows your rules">
+<meta property="og:description" content="Goal-pocket savings and family allowance wallet on Stellar, by NexaForge.">
+<meta property="og:image" content="https://nexaforgelabs.github.io/LumenVault/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -281,8 +289,23 @@ button,.btn{position:relative;overflow:hidden}
  .toast{bottom:104px}
  .pagehead{padding-top:38px}
 }
+
+/* floating layer v6 */
+.orb{position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:-1;opacity:.55;will-change:transform}
+.orb.a{width:340px;height:340px;left:-120px;top:18%;background:radial-gradient(circle at 35% 35%,rgba(253,206,0,.5),rgba(253,206,0,.05) 65%,transparent 72%);animation:drift 14s ease-in-out infinite alternate}
+.orb.b{width:260px;height:260px;right:-90px;top:52%;background:radial-gradient(circle at 35% 35%,rgba(110,168,255,.45),transparent 70%);animation:drift 18s ease-in-out infinite alternate-reverse}
+.orb.c{width:180px;height:180px;left:42%;top:78%;background:radial-gradient(circle at 35% 35%,rgba(61,220,151,.35),transparent 70%);animation:drift 11s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(46px,-58px,0) scale(1.12)}}
+.card,.pocket{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.card:hover,.pocket:hover{transform:translateY(-6px);border-color:rgba(253,206,0,.35);box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 0 1px rgba(253,206,0,.08),0 18px 44px rgba(253,206,0,.07)}
+.float-chip{position:fixed;right:18px;bottom:96px;z-index:55;display:none;align-items:center;gap:9px;padding:11px 16px;border-radius:99px;border:1px solid rgba(253,206,0,.45);background:rgba(10,12,14,.82);backdrop-filter:blur(16px);color:var(--y);font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.55);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.proof-grid a{color:var(--y);word-break:break-all}
+.proof-grid .mono{font-size:11.5px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){.orb,.float-chip{animation:none}.card:hover,.pocket:hover{transform:none}}
 </style></head>
-<body>
+<body><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="aurora"><i></i><i></i><i></i></div><div class="stars"></div>
 <nav><div class="navin">
 <img class="logo" src="../assets/nexaforge-logo.png" alt="NexaForge">
@@ -496,6 +519,13 @@ button,.btn{position:relative;overflow:hidden}
 <li>Round-ups are demo until linked to real spending</li></ul></div>
 </section>
 
+
+<div class="sect reveal"><div><span class="kick">08b · On-chain proof</span><h2>Live on Stellar <span>testnet</span></h2></div></div>
+<section class="proof-grid">
+<div class="card reveal"><h2>Vault contract</h2><p class="mono">CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW</p><p><a href="https://stellar.expert/explorer/testnet/contract/CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW" target="_blank" rel="noopener">View contract on StellarExpert</a></p></div>
+<div class="card reveal"><h2>Deploy transactions</h2><p class="mono">Upload <a href="https://stellar.expert/explorer/testnet/tx/28dac59c1bbfec25d305f175e7f7e86488b12d12398109abe478aa6e39242ffa" target="_blank" rel="noopener">28dac59c…ffa</a><br>Create <a href="https://stellar.expert/explorer/testnet/tx/3005b74a0f55dfdf9ee21f1a2f6d10a91b57a8c11bb7a250499aacdcf30bb201" target="_blank" rel="noopener">3005b74a…201</a></p></div>
+<div class="card reveal"><h2>Proven live</h2><p>Demo goal pocket created and funded on-chain (deposit returned balance 50). Wasm 12,481 bytes, hash <span class="mono">d3b55850…4941e</span>. Testnet only, unaudited.</p></div>
+</section>
 <div class="sect reveal"><div><span class="kick">09 · FAQ</span><h2>Answered <span>plainly</span></h2></div></div>
 <section class="card reveal">
 <details><summary>Can family steal from my pocket?</summary><p>No. Support links only put money in. Opening a pocket is owner-only.</p></details>
@@ -513,6 +543,7 @@ button,.btn{position:relative;overflow:hidden}
 <div class="mono" style="font-size:11px;letter-spacing:.14em">SAVE IN POCKETS · SPEND WITH PERMISSION</div>
 </footer>
 </main>
+<button class="float-chip" id="installBtn">Install LumenVault</button>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -691,7 +722,7 @@ function receiveLink(){const a=$('recvAddr').value.trim();if(!validG(a))return t
 const MQ=['Goal pockets lock on-chain','Allowance caps enforced','Add-only family links','Round-up savings','SEP-24 NGN off-ramp','Soroban vault','Passkey-ready','Stellar testnet'];
 $('marquee').innerHTML=MQ.concat(MQ).map(t=>`<span><b>//</b> ${t}</span>`).join('');
 render();bindGlow();syncSelects();emgState();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=4').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
 async function passkeyCreate(){const out=$('pkOut');try{
  const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'LumenVault'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'lumenvault-user',displayName:'LumenVault user'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'preferred'},timeout:60000}});
  localStorage.setItem('lv-passkey',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
@@ -873,4 +904,8 @@ const _dep=dep;dep=function(i){_dep(i);confetti()};
 const _add=addPocket;addPocket=function(){const n=pockets.length;_add();if(pockets.length>n)confetti()};
 const _tpl=useTemplate;useTemplate=function(i){_tpl(i);confetti()};
 })();
+
+let deferredInstall;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('installBtn');if(b)b.style.display='inline-flex'});
+document.addEventListener('click',async e=>{if(e.target.id==='installBtn'&&deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;e.target.style.display='none'}});
+addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);document.querySelectorAll('.orb').forEach((o,i)=>{o.style.translate=`${x*(14+i*10)}px ${y*(14+i*10)}px`})},{passive:true});
 </script></body></html>

@@ -46,7 +46,16 @@ contract, not by willpower.
 
 ## Live demo
 
-Deploy: Vercel (see repo homepage). Testnet only.
+Live: https://nexaforgelabs.github.io/LumenVault/?v=6 — installable PWA, testnet only.
+
+## On-chain proof (Stellar testnet, deployed 2026-12-17)
+
+- Vault contract: `CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW`
+- Explorer: https://stellar.expert/explorer/testnet/contract/CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW
+- Wasm upload tx: `28dac59c1bbfec25d305f175e7f7e86488b12d12398109abe478aa6e39242ffa` (12,481 bytes, hash `d3b55850f3c74ab1411392da56b836c9ce3e72a353cd6f9e15e2b2e89e14941e`)
+- Contract create tx: `3005b74a0f55dfdf9ee21f1a2f6d10a91b57a8c11bb7a250499aacdcf30bb201`
+- Proven live: demo goal pocket created (`be840387879ed3d1d82eda8f8dbd2a533a2897b31be9e6ad1f8c00c9bd825757`) and deposit returned balance 50 (`bf589a65931983d3838481a89277e66e1a52c415b766f61435779c0995eebd6b`)
+- Machine-readable record: `testnet.json`
 
 ## Roadmap
 

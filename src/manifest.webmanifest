@@ -1,1 +1,31 @@
-{"name":"LumenVault","short_name":"LumenVault","start_url":".","display":"standalone","background_color":"#07090c","theme_color":"#fdce00","icons":[]}
+{
+ "name": "LumenVault by NexaForge",
+ "short_name": "LumenVault",
+ "description": "Goal-pocket savings and family allowance wallet on Stellar",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#060809",
+ "theme_color": "#fdce00",
+ "icons": [
+  {
+   "src": "../assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

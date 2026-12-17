@@ -1,0 +1,13 @@
+{
+  "network": "Stellar testnet",
+  "contractId": "CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW",
+  "wasmHash": "d3b55850f3c74ab1411392da56b836c9ce3e72a353cd6f9e15e2b2e89e14941e",
+  "wasmBytes": 12481,
+  "deployer": "GDQ2LTJ4NVBFNKUCOVLYSSB5KYCD2TVEEHXG6CJA7TPFHMKNHC3FHLGM",
+  "uploadTx": "28dac59c1bbfec25d305f175e7f7e86488b12d12398109abe478aa6e39242ffa",
+  "createTx": "3005b74a0f55dfdf9ee21f1a2f6d10a91b57a8c11bb7a250499aacdcf30bb201",
+  "createPocketTx": "be840387879ed3d1d82eda8f8dbd2a533a2897b31be9e6ad1f8c00c9bd825757",
+  "depositTx": "bf589a65931983d3838481a89277e66e1a52c415b766f61435779c0995eebd6b",
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW",
+  "deployed": "2026-12-17"
+}
