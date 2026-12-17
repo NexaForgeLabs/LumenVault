@@ -1,18 +1,18 @@
-# Kolo Wallet
+# LumenVault
 
 **Save in pockets. Spend with permission. Cash out locally.**
 
-Kolo is a non-custodial Stellar wallet built around how people in Nigeria
+LumenVault is a non-custodial Stellar wallet built around how people in Nigeria
 and across Africa already save: the *kolo* (piggy bank), ajo/esusu circles,
 and family allowances. Instead of one balance you can accidentally spend,
-Kolo splits money into named **goal pockets** (rent, school fees, data,
+LumenVault splits money into named **goal pockets** (rent, school fees, data,
 emergency), **allowance pockets** you fund for family or team members with
 weekly caps, and a free-spend pocket — all enforced by a Soroban vault
 contract, not by willpower.
 
 > Status: early MVP, Stellar testnet only. Do not use with real funds yet.
 
-## Why Kolo is different
+## Why LumenVault is different
 
 | | General browser wallet (e.g. Nyx) | Keygate | **Kolo** |
 |---|---|---|---|
@@ -41,7 +41,7 @@ contract, not by willpower.
 ## Layout
 
 ```
-contracts/kolo-vault/   Soroban vault: pockets, locks, allowances
+contracts/lumenvault-vault/   Soroban vault: pockets, locks, allowances
 src/                    Web app (PWA) + pocket logic
 docs/                   Architecture, security model, Wave backlog
 ```
@@ -57,14 +57,14 @@ npm run dev       # local web app
 Contract (requires Rust + stellar CLI):
 
 ```bash
-cd contracts/kolo-vault
+cd contracts/lumenvault-vault
 cargo test
 stellar contract build
 ```
 
 ## Security
 
-Kolo is non-custodial: private keys never leave the device. Pocket locks and
+LumenVault is non-custodial: private keys never leave the device. Pocket locks and
 allowance caps are enforced by the Soroban vault contract; the web app cannot
 override them. See `docs/security.md`. This is unaudited testnet software.
 
@@ -74,4 +74,4 @@ Issues labelled `Stellar Wave` are scoped for Drips Wave contributors:
 one issue, one PR, `Closes #<issue>` in the PR body, CI green.
 See `CONTRIBUTING.md`.
 
-MIT © TeethakingBuilds
+MIT © NexaForge
