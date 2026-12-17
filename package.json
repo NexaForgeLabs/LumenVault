@@ -1,1 +1,1 @@
-{"description":"Goal-pocket savings and allowance wallet on Stellar","engines":{"node":">=20"},"name":"kolo-wallet","private":true,"scripts":{"dev":"node src/server.js","test":"node --test src/*.test.js"},"type":"module","version":"0.1.0"}
+{"description":"Goal-pocket savings and allowance wallet on Stellar","engines":{"node":">=20"},"name":"lumenvault","private":true,"scripts":{"dev":"node src/server.js","test":"node --test src/*.test.js"},"type":"module","version":"0.1.0"}
