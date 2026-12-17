@@ -16,7 +16,7 @@
 <meta property="og:description" content="Goal-pocket savings and family allowance wallet on Stellar, by NexaForge.">
 <meta property="og:image" content="https://nexaforgelabs.github.io/LumenVault/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#060809;--panel:#0b0e11;--panel2:#10141a;--line:rgba(255,255,255,.09);--ink:#f4f6f8;--mut:#98a2b3;--dim:#667085;--y:#fdce00;--amber:#ff9d00;--mint:#3ddc97;--blue:#6ea8ff;--red:#ff8a70;--r:20px}
@@ -304,29 +304,86 @@ button,.btn{position:relative;overflow:hidden}
 .proof-grid a{color:var(--y);word-break:break-all}
 .proof-grid .mono{font-size:11.5px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){.orb,.float-chip{animation:none}.card:hover,.pocket:hover{transform:none}}
+
+/* ---------- liquid-glass video hero (adapted) ---------- */
+*{font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.mono,.badge,.eyebrow,.kick,.tag,.stats span,.p-net,.p-bal>span,footer .mono,.marquee div,.stepnum,.promise .num{font-family:'JetBrains Mono',ui-monospace,monospace}
+.liquid-glass{background:rgba(255,255,255,0.01);background-blend-mode:luminosity;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:none;box-shadow:inset 0 1px 1px rgba(255,255,255,0.1);position:relative;overflow:hidden}
+.liquid-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(180deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,0.15) 80%,rgba(255,255,255,0.45) 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+/* floating nav pill */
+nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:14px 14px 0}
+.navin{max-width:1220px;border-radius:20px;padding:10px 14px;background:rgba(10,13,17,.42);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 18px 44px rgba(0,0,0,.38)}
+.navlinks{border-radius:14px;padding:5px;gap:2px;background:rgba(255,255,255,.02)}
+.navlinks a{border-radius:10px;padding:8px 11px}
+.navlinks .badge{margin-left:6px}
+.menu-btn{display:none;margin-left:auto;width:42px;height:42px;border-radius:12px;place-items:center;color:#fff;cursor:pointer;padding:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.14)}
+.menu-btn svg{width:19px;height:19px;stroke:currentColor}
+.mobile-menu{display:none;position:absolute;top:calc(100% + 10px);left:14px;right:14px;border-radius:20px;padding:12px;background:rgba(8,11,15,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 28px 60px rgba(0,0,0,.55);z-index:70}
+.mobile-menu.open{display:flex;flex-direction:column;gap:2px;animation:pop .35s cubic-bezier(.22,1,.36,1) both}
+.mobile-menu a{display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.78);text-decoration:none;font-weight:600;font-size:15px;padding:13px 14px;border-radius:12px}
+.mobile-menu a:hover,.mobile-menu a.active{color:#fff;background:rgba(255,255,255,.08)}
+.mobile-menu .mm-cta{display:flex;gap:8px;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.mobile-menu .mm-cta a{flex:1;justify-content:center;border-radius:99px;padding:12px}
+.mobile-menu .mm-cta a.primary{background:#fff;color:#000;font-weight:700}
+/* full-screen video hero */
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100svh - 82px);padding:56px max(24px,calc((100vw - 1220px)/2 + 20px)) 54px;align-items:end;overflow:hidden;border-radius:0 0 38px 38px;isolation:isolate;background:#05070a}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,5,8,.62) 0%,rgba(3,5,8,.36) 46%,rgba(3,5,8,.08) 78%,rgba(3,5,8,.22) 100%),linear-gradient(0deg,rgba(3,5,8,.74) 0%,transparent 48%),linear-gradient(180deg,rgba(3,5,8,.30),transparent 30%)}
+.hero-copy,.hero .phonewrap{position:relative;z-index:2}
+.hero-copy{max-width:680px;padding-bottom:8px}
+.hero-copy>*{animation:pop .8s cubic-bezier(.22,1,.36,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}
+.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}
+.hero .eyebrow{border-radius:99px;padding:8px 14px;color:#fff;background:rgba(255,255,255,.02)}
+.hero .eyebrow::before{background:var(--y)}
+.hero h1{font-weight:600;letter-spacing:-.045em;text-shadow:0 4px 34px rgba(0,0,0,.45)}
+.hero .lede{color:rgba(255,255,255,.72);max-width:520px}
+.hero .btn{border-radius:99px;padding:15px 26px;background:#fff;color:#000;box-shadow:0 16px 38px rgba(0,0,0,.35)}
+.hero .btn:hover{background:rgba(255,255,255,.9)}
+.hero .btn.ghost{background:rgba(255,255,255,.01);color:#fff;border:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.14)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.07);color:#fff}
+.hero .stats{border:none;border-radius:18px;background:rgba(255,255,255,.02);box-shadow:inset 0 1px 1px rgba(255,255,255,.12)}
+.hero .stats div{border-right:1px solid rgba(255,255,255,.1)}
+.hero .phonewrap{transform:scale(.84);transform-origin:bottom right}
+.hero h1{font-size:clamp(44px,5.6vw,74px)}
+.hero .lede{margin-top:18px}.hero .cta{margin-top:24px}.hero .stats{margin-top:28px}
+.hero .floatcard{background:rgba(10,14,19,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.16),0 26px 60px rgba(0,0,0,.5)}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);color:rgba(255,255,255,.65);display:grid;place-items:center;gap:2px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.3em;text-decoration:none}
+.scroll-cue svg{width:18px;height:18px;stroke:currentColor;animation:cue 1.9s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(5px)}}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:36px;padding-top:64px}.hero .phonewrap{transform:none;justify-content:flex-start}}
+@media(max-width:860px){.menu-btn{display:grid}.navlinks{display:none!important}.badge{margin-left:0}
+ .hero{min-height:calc(100svh - 78px);padding:48px 20px 44px;border-radius:0 0 28px 28px}
+ .hero h1{font-size:clamp(42px,12vw,58px)}.scroll-cue{display:none}.phone{display:none}.hero .phonewrap{display:none}}
+@media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
 </style></head>
 <body><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="aurora"><i></i><i></i><i></i></div><div class="stars"></div>
-<nav><div class="navin">
+<nav><div class="navin liquid-glass">
 <img class="logo" src="../assets/nexaforge-logo.png" alt="NexaForge">
 <div class="brand">Lumen<span>Vault</span><small>NEXAFORGE</small></div>
-<div class="navlinks">
+<div class="navlinks liquid-glass">
 <a href="#/dashboard">Dashboard</a><a href="#pockets-sec">Pockets</a><a href="#tools">Tools</a><a href="#/learn">How it works</a>
 <a href="https://github.com/NexaForgeLabs/LumenVault" target="_blank" rel="noopener">GitHub</a>
 <span class="badge"><span class="dot"></span>STELLAR TESTNET</span>
-</div></div></nav>
+</div>
+<button class="menu-btn liquid-glass" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="mobile-menu liquid-glass" id="mobileMenu"></div>
+</div></nav>
 <main>
 <section class="hero">
-<div>
-<span class="eyebrow">Savings wallet · Stellar / Soroban</span>
+<video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="../assets/hero-poster.jpg" aria-hidden="true" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_230229_7c9bc431-46cf-489a-948d-e8144d8eb5d4.mp4"></video>
+<div class="hero-shade"></div>
+<div class="hero-copy">
+<span class="eyebrow liquid-glass">Savings wallet · Stellar / Soroban</span>
 <h1>Money that<br>follows <span class="grad">your rules.</span></h1>
 <p class="lede">LumenVault splits your money into <b>goal pockets that lock until the target is met</b> and <b>allowance pockets with hard weekly caps</b> for family and team — enforced by a Soroban vault contract, not by willpower.</p>
 <div class="cta">
 <a class="btn" href="#/dashboard">Open dashboard
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn ghost" href="#/learn">How it works</a>
+<a class="btn ghost liquid-glass" href="#/learn">How it works</a>
 </div>
-<div class="stats">
+<div class="stats liquid-glass">
 <div><b>40</b><span>Wave issues</span></div>
 <div><b>14<em>/14</em></b><span>Tests passing</span></div>
 <div><b>24<em>h</em></b><span>Emergency wait</span></div>
@@ -362,6 +419,7 @@ button,.btn{position:relative;overflow:hidden}
 </div>
 </div></div>
 </div>
+<a class="scroll-cue" href="#/dashboard">SCROLL<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
 <section class="promise">
@@ -722,7 +780,7 @@ function receiveLink(){const a=$('recvAddr').value.trim();if(!validG(a))return t
 const MQ=['Goal pockets lock on-chain','Allowance caps enforced','Add-only family links','Round-up savings','SEP-24 NGN off-ramp','Soroban vault','Passkey-ready','Stellar testnet'];
 $('marquee').innerHTML=MQ.concat(MQ).map(t=>`<span><b>//</b> ${t}</span>`).join('');
 render();bindGlow();syncSelects();emgState();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=7').catch(()=>{});
 async function passkeyCreate(){const out=$('pkOut');try{
  const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'LumenVault'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'lumenvault-user',displayName:'LumenVault user'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'preferred'},timeout:60000}});
  localStorage.setItem('lv-passkey',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
@@ -802,7 +860,7 @@ const recvGrid=document.createElement('section');recvGrid.className='grid';pageE
 recvGrid.appendChild(byHead(pairs[5],'Receive'));recvGrid.appendChild(byHead(pairs[2],'Federation lookup'));
 recvGrid.appendChild(byHead(pairs[4],'Family support link'));
 /* activity */
-move(pairs[10][0],'activity');move(pairs[10][1],'activity');
+move(pairs[11][0],'activity');move(pairs[11][1],'activity');
 /* settings: account + trustlines + passkey check + security layer */
 head('settings','Settings','Account &amp; <span>security</span>','Real testnet reads, a real device passkey, small session keys and guardian recovery. Roadmap items are labelled, never faked.');
 const acctGrid=document.createElement('section');acctGrid.className='grid';pageEls.settings.appendChild(acctGrid);
@@ -815,6 +873,7 @@ const secGrid=document.createElement('section');secGrid.className='grid';pageEls
 move(pairs[6][0],'learn');move(pairs[6][1],'learn');
 move(pairs[8][0],'learn');move(pairs[8][1],'learn');
 move(pairs[9][0],'learn');move(pairs[9][1],'learn');
+move(pairs[10][0],'learn');move(pairs[10][1],'learn');
 /* drop emptied originals */
 [pairs[2],pairs[3],pairs[4],pairs[5],pairs[7]].forEach(pair=>{if(pair[0])pair[0].remove();if(pair[1])pair[1].remove()});
 /* renumber kicks */
@@ -905,6 +964,22 @@ const _add=addPocket;addPocket=function(){const n=pockets.length;_add();if(pocke
 const _tpl=useTemplate;useTemplate=function(i){_tpl(i);confetti()};
 })();
 
+
+/* liquid-glass hero: mobile menu + video motion safety */
+(function(){
+ const btn=$('menuBtn'),menu=$('mobileMenu'),routes=['home','dashboard','pockets','send','receive','activity','settings','learn'];
+ const labels={home:'Home',dashboard:'Dashboard',pockets:'Pockets',send:'Send',receive:'Receive',activity:'Activity',settings:'Settings',learn:'Learn'};
+ menu.innerHTML=routes.map(r=>`<a href="#/${r}" data-route="${r}">${labels[r]}${r==='pockets'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>':''}</a>`).join('')
+  +'<div class="mm-cta"><a class="liquid-glass" href="#/settings">Log in</a><a class="primary" href="#/dashboard">Begin now</a></div>';
+ const sync=()=>{const h=location.hash.replace(/^#\/?/,'')||'home';
+  menu.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===h));
+  const v=$('heroVideo');if(v){if(h==='home'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});else v.pause()}};
+ btn.addEventListener('click',()=>{const open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);
+  btn.innerHTML=open?'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+   :'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'});
+ menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+ addEventListener('hashchange',sync);sync();
+})();
 let deferredInstall;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('installBtn');if(b)b.style.display='inline-flex'});
 document.addEventListener('click',async e=>{if(e.target.id==='installBtn'&&deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;e.target.style.display='none'}});
 addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);document.querySelectorAll('.orb').forEach((o,i)=>{o.style.translate=`${x*(14+i*10)}px ${y*(14+i*10)}px`})},{passive:true});

@@ -46,7 +46,7 @@ contract, not by willpower.
 
 ## Live demo
 
-Live: https://nexaforgelabs.github.io/LumenVault/?v=6 — installable PWA, testnet only.
+Live: https://nexaforgelabs.github.io/LumenVault/?v=7 — installable PWA, testnet only.
 
 ## On-chain proof (Stellar testnet, deployed 2026-12-17)
 
