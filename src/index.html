@@ -380,6 +380,29 @@ footer b{color:var(--ink)}footer .y{color:var(--y)}
 <div class="card reveal"><div class="stepnum">04</div><b>Open on your day</b><p class="muted">Target met or date reached: withdraw, cash out locally via SEP-24, keep the certificate.</p></div>
 </section>
 
+<div class="sect reveal"><div><span class="kick">Veil-inspired security</span><h2>Your fingerprint, <span>small keys, recovery</span></h2></div>
+<p>Ideas adapted from passkey smart wallets: approve with you, give apps a small key never the whole wallet, recover through a guardian with a wait.</p></div>
+<section class="grid">
+<div class="card reveal"><h2>Passkey wallet</h2><p class="muted">Create a real device passkey (Face ID / fingerprint / Windows Hello) and sign a challenge with it. On-chain __check_auth verification is the contract roadmap — this proves the device half live.</p>
+<button onclick="passkeyCreate()">Create passkey</button><button class="ghost" onclick="passkeySign()">Sign with passkey</button>
+<div id="pkOut" class="muted">No passkey created on this device yet.</div></div>
+<div class="card reveal"><h2>Session keys</h2><p class="muted">A small key for auto-save or an app: hard cap, expiry, revoke anytime. It can never change security settings or open locked pockets.</p>
+<input id="skLabel" placeholder="Label — e.g. Auto-save"><input id="skCap" type="number" value="50"><input id="skDays" type="number" value="30">
+<button onclick="skCreate()">Create session key</button><div id="skList" class="muted"></div></div>
+<div class="card reveal"><h2>Guardian recovery</h2><p class="muted">Lose your phone, not your money. A guardian you choose starts recovery; it waits 3 days and you can cancel anytime during the wait.</p>
+<input id="guardian" placeholder="Guardian name or G… address">
+<button onclick="recStart()">Start recovery</button><button class="ghost" onclick="recCancel()">Cancel recovery</button>
+<div id="recOut" class="muted">No recovery running.</div></div>
+<div class="card reveal"><h2>Swap preview</h2><p class="muted">XLM to USDC with quote, fee and minimum received shown before you confirm — never after.</p>
+<input id="swapAmt" type="number" value="100"><input id="swapRate" type="number" step="0.001" value="0.120">
+<button onclick="swapQuote()">Preview swap</button><div id="swapOut" class="muted"></div></div>
+<div class="card reveal"><h2>Inactivity lock</h2><p class="muted">Wallet locks itself when idle, like a banking app. Unlock to continue.</p>
+<select id="lockMins"><option value="1">1 minute</option><option value="5" selected>5 minutes</option><option value="15">15 minutes</option></select>
+<button onclick="lockNow()">Lock now</button><div id="lockOut" class="muted"></div></div>
+<div class="card reveal"><h2>Verified assets</h2><p class="muted">Fake USDC is real. LumenVault checks the issuer, not just the code, and flags lookalikes.</p>
+<input id="assetCode" value="USDC"><input id="assetIssuer" placeholder="Issuer G…">
+<button onclick="assetCheck()">Check asset</button><div id="assetOut" class="muted"></div></div>
+</section>
 <div class="sect reveal"><div><span class="kick">08 · Honest notes</span><h2>Enforced vs <span>not yet</span></h2></div></div>
 <section class="honest">
 <div class="card reveal"><h2>Enforced by design</h2><ul>
@@ -390,7 +413,7 @@ footer b{color:var(--ink)}footer .y{color:var(--y)}
 <li>Auto-save uses a capped, expiring allowance — never your whole wallet</li></ul></div>
 <div class="card reveal"><h2>Not yet / limits</h2><ul>
 <li>Stellar testnet only, test money, unaudited</li>
-<li>Passkey and guardian recovery: roadmap, device check above</li>
+<li>Passkey device signing live above; on-chain __check_auth + guardian contract enforcement roadmap</li>
 <li>NGN cash-out needs a licensed anchor partner</li>
 <li>Stellar balances are public on the explorer</li>
 <li>Round-ups are demo until linked to real spending</li></ul></div>
@@ -592,4 +615,35 @@ const MQ=['Goal pockets lock on-chain','Allowance caps enforced','Add-only famil
 $('marquee').innerHTML=MQ.concat(MQ).map(t=>`<span><b>//</b> ${t}</span>`).join('');
 render();bindGlow();syncSelects();emgState();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
+async function passkeyCreate(){const out=$('pkOut');try{
+ const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'LumenVault'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'lumenvault-user',displayName:'LumenVault user'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'preferred'},timeout:60000}});
+ localStorage.setItem('lv-passkey',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
+ out.textContent='Passkey created on this device. Fingerprint/face now approves here.';toast('Passkey created');
+}catch(e){out.textContent='Passkey create failed: '+e.message}}
+async function passkeySign(){const out=$('pkOut');const id=localStorage.getItem('lv-passkey');
+ if(!id){out.textContent='Create a passkey first.';return}
+ try{const raw=Uint8Array.from(atob(id),c=>c.charCodeAt(0));
+ await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:raw}],userVerification:'preferred',timeout:60000}});
+ out.textContent='Signed with your passkey. On-chain verification is the Soroban __check_auth roadmap.';toast('Passkey signature ok');
+}catch(e){out.textContent='Passkey sign failed: '+e.message}}
+let sessionKeys=JSON.parse(localStorage.getItem('lv-sessionkeys')||'[]');
+function skRender(){$('skList').innerHTML=sessionKeys.length?sessionKeys.map((k,i)=>`<div>${esc(k.label)} · spent ${k.spent}/${k.cap} USDC · ${k.revoked?'revoked':'expires '+new Date(k.expiresAt).toLocaleDateString()} ${k.revoked?'':`<button class="ghost" onclick="skSpend(${i})">Spend 10</button><button class="ghost" onclick="skRevoke(${i})">Revoke</button>`}</div>`).join(''):'No session keys yet.'}
+function skSave(){localStorage.setItem('lv-sessionkeys',JSON.stringify(sessionKeys));skRender()}
+function skCreate(){sessionKeys.push({label:$('skLabel').value||'Auto-save',cap:+$('skCap').value||50,spent:0,expiresAt:Date.now()+(+$('skDays').value||30)*86400e3,revoked:false});skSave();toast('Session key created — small key, hard cap')}
+function skSpend(i){const k=sessionKeys[i];if(k.revoked||Date.now()>=k.expiresAt||k.spent+10>k.cap)return toast('Refused: cap, expiry or revoked');k.spent+=10;skSave()}
+function skRevoke(i){sessionKeys[i].revoked=true;skSave();toast('Session key revoked')}
+let recovery=JSON.parse(localStorage.getItem('lv-recovery')||'null');
+function recRender(){$('recOut').textContent=recovery?('Recovery by '+recovery.guardian+' ready '+new Date(recovery.readyAt).toLocaleString()+' — cancel anytime before then.'):'No recovery running.'}
+function recStart(){recovery={guardian:$('guardian').value||'Guardian',readyAt:Date.now()+3*86400e3};localStorage.setItem('lv-recovery',JSON.stringify(recovery));recRender();toast('Recovery started — 3-day wait')}
+function recCancel(){recovery=null;localStorage.removeItem('lv-recovery');recRender();toast('Recovery cancelled')}
+function swapQuote(){const amt=+$('swapAmt').value||0,rate=+$('swapRate').value||0,gross=amt*rate,fee=gross*0.003,out=gross-fee,min=out*0.995;
+ $('swapOut').textContent=`${amt} XLM → ${out.toFixed(2)} USDC · fee ${fee.toFixed(4)} · minimum received ${min.toFixed(2)} USDC (0.5% slippage)`}
+function assetCheck(){const code=$('assetCode').value.trim().toUpperCase(),iss=$('assetIssuer').value.trim();
+ const verified={USDC:'GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN'};
+ $('assetOut').textContent=code==='XLM'?'Native XLM — verified.':verified[code]===iss?code+' verified issuer.':verified[code]?'Warning: '+code+' lookalike — issuer does not match the verified one.':code+' unlisted issuer — check before trusting.'}
+let lockTimer;function armLock(){clearTimeout(lockTimer);lockTimer=setTimeout(lockNow,(+$('lockMins').value||5)*60000)}
+function lockNow(){let o=document.getElementById('lockOverlay');if(!o){o=document.createElement('div');o.id='lockOverlay';o.style.cssText='position:fixed;inset:0;background:rgba(3,5,10,.96);z-index:99;display:grid;place-items:center;text-align:center;padding:24px';o.innerHTML='<div><h2>LumenVault locked</h2><p class="muted">Idle lock. Your pockets stay locked either way.</p><button onclick="unlockWallet()">Unlock</button></div>';document.body.appendChild(o)}o.style.display='grid'}
+function unlockWallet(){document.getElementById('lockOverlay').style.display='none';armLock();toast('Unlocked')}
+['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(document.getElementById('lockOverlay')?.style.display!=='grid')armLock()},{passive:true}));
+skRender();recRender();armLock();
 </script></body></html>
