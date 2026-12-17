@@ -34,8 +34,10 @@ contract, not by willpower.
   weekly save helper with streak, add-only family support links, 24-hour
   cancelable emergency unlock, downloadable goal certificates
 - Contacts (send to people, fee shown before confirm), SEP-7 receive links,
-  passkey device check (passkey signing + guardian recovery on roadmap,
-  stated honestly in-app), enforced-vs-not-yet notes and plain FAQ
+  real device passkey create/sign (WebAuthn), session keys with cap/expiry/revoke,
+  guardian recovery with 3-day cancelable timelock, inactivity lock, swap preview
+  with minimum-received, verified-asset issuer checks (Veil-inspired, adapted;
+  on-chain __check_auth enforcement stated honestly as roadmap in-app), enforced-vs-not-yet notes and plain FAQ
 - Error redaction (secrets never shown), PWA manifest + service worker
 - Soroban vault contract with goal locks + allowance caps (unit-tested)
 

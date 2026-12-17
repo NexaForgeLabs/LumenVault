@@ -86,3 +86,45 @@ export const POCKET_TEMPLATES = [
   { name: "🆘 Emergency", kind: "goal", target: 200 },
   { name: "👩 Family allowance", kind: "allowance", target: 50 },
 ];
+
+// --- Veil-inspired: session keys (small key, never whole wallet) ---
+export function createSessionKey({ id, label, cap = 0n, expiresAt = 0 }) {
+  if (!id || !label) throw new Error("session key id and label required");
+  return { id, label, cap: BigInt(cap), spent: 0n, expiresAt, revoked: false };
+}
+export function sessionKeySpend(key, amount, nowSeconds) {
+  amount = BigInt(amount);
+  if (key.revoked) return { ok: false, reason: "revoked" };
+  if (key.expiresAt && nowSeconds >= key.expiresAt) return { ok: false, reason: "expired" };
+  if (amount <= 0n || key.spent + amount > key.cap) return { ok: false, reason: "cap_exceeded" };
+  key.spent += amount; return { ok: true, remaining: key.cap - key.spent };
+}
+export function revokeSessionKey(key) { key.revoked = true; return key; }
+
+// --- Veil-inspired: guardian recovery with timelock + cancel ---
+export const RECOVERY_WAIT_SECONDS = 3 * 24 * 3600;
+export function initiateRecovery(state, guardian, nowSeconds) {
+  if (!guardian) throw new Error("guardian required");
+  state.recovery = { guardian, readyAt: nowSeconds + RECOVERY_WAIT_SECONDS };
+  return state.recovery;
+}
+export function cancelRecovery(state) { state.recovery = null; }
+export function recoveryReady(state, nowSeconds) {
+  return !!state.recovery && nowSeconds >= state.recovery.readyAt;
+}
+
+// --- Veil-inspired: swap preview (quote, impact, minimum received) ---
+export function swapPreview({ amountIn, rate, slippageBps = 50, feeBps = 30 }) {
+  const gross = amountIn * rate;
+  const fee = gross * feeBps / 10000;
+  const out = gross - fee;
+  return { amountOut: out, fee, minReceived: out * (1 - slippageBps / 10000), priceImpactBps: feeBps };
+}
+
+// --- Veil-inspired: verified asset classification ---
+export const VERIFIED_ISSUERS = { USDC: "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN" };
+export function classifyAsset(code, issuer) {
+  if (code === "XLM") return "native";
+  if (VERIFIED_ISSUERS[code] === issuer) return "verified";
+  return VERIFIED_ISSUERS[code] ? "unverified-lookalike" : "unlisted";
+}

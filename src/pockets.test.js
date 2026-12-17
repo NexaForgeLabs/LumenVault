@@ -51,3 +51,24 @@ test("certificate only when goal target met; templates exist", () => {
   deposit(p, 1n); assert.equal(certificateReady(p), true);
   assert.ok(POCKET_TEMPLATES.length >= 4);
 });
+
+import { createSessionKey, sessionKeySpend, revokeSessionKey, initiateRecovery, cancelRecovery, recoveryReady, swapPreview, classifyAsset } from "./pockets.js";
+test("session key caps, expires, revokes", () => {
+  const k = createSessionKey({ id: "s1", label: "Auto-save", cap: 100n, expiresAt: 1000 });
+  assert.equal(sessionKeySpend(k, 60n, 10).ok, true);
+  assert.equal(sessionKeySpend(k, 50n, 10).reason, "cap_exceeded");
+  assert.equal(sessionKeySpend(k, 10n, 1000).reason, "expired");
+  revokeSessionKey(k); assert.equal(sessionKeySpend(k, 1n, 10).reason, "revoked");
+});
+test("guardian recovery timelock and cancel", () => {
+  const s = {}; initiateRecovery(s, "Mama", 0);
+  assert.equal(recoveryReady(s, 3600), false);
+  assert.equal(recoveryReady(s, 3 * 24 * 3600), true);
+  cancelRecovery(s); assert.equal(recoveryReady(s, 99 * 24 * 3600), false);
+});
+test("swap preview and asset classification", () => {
+  const q = swapPreview({ amountIn: 100, rate: 0.12 });
+  assert.ok(q.minReceived < q.amountOut && q.fee > 0);
+  assert.equal(classifyAsset("XLM", null), "native");
+  assert.equal(classifyAsset("USDC", "GFAKE"), "unverified-lookalike");
+});
