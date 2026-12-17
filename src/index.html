@@ -205,13 +205,90 @@ footer b{color:var(--ink)}footer .y{color:var(--y)}
 .card::after{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(253,206,0,.65),transparent);opacity:0;transition:opacity .3s}
 .card:hover::after{opacity:1}
 .phone::after{content:"";position:absolute;inset:0;border-radius:46px;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 32%);pointer-events:none}
+
+/* ---------- SPA pages + motion ---------- */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:520px;height:520px;left:-140px;top:-180px;background:radial-gradient(circle,rgba(253,206,0,.34),transparent 65%);animation:drift1 16s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:460px;height:460px;right:-160px;top:22%;background:radial-gradient(circle,rgba(62,120,255,.30),transparent 65%);animation:drift2 20s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:380px;height:380px;left:38%;bottom:-220px;background:radial-gradient(circle,rgba(61,220,151,.20),transparent 65%);animation:drift1 24s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(120px,70px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-110px,90px) scale(.88)}}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+ background-image:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,255,255,.9),transparent 60%),radial-gradient(1.2px 1.2px at 78% 14%,rgba(253,206,0,.95),transparent 60%),radial-gradient(1.4px 1.4px at 42% 66%,rgba(255,255,255,.75),transparent 60%),radial-gradient(1.1px 1.1px at 88% 58%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1.5px 1.5px at 26% 84%,rgba(253,206,0,.8),transparent 60%),radial-gradient(1.1px 1.1px at 63% 38%,rgba(255,255,255,.7),transparent 60%);
+ background-size:640px 640px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:.85}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--y),var(--amber),var(--mint));box-shadow:0 0 14px rgba(253,206,0,.75)}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(253,206,0,.075),transparent 62%);transition:opacity .3s}
+main,nav,footer{position:relative;z-index:1}
+.page{display:none}
+.page.active{display:block;animation:pageIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(26px) scale(.995)}to{opacity:1;transform:none}}
+::view-transition-old(root){animation:vtOut .28s ease both}
+::view-transition-new(root){animation:vtIn .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-14px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(22px)}}
+.pop{animation:pop .65s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+.pagehead{padding:52px 0 4px}
+.pagehead .kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--y);text-transform:uppercase;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.pagehead .kick::before{content:"";width:34px;height:1px;background:var(--y);animation:kickline .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes kickline{from{width:0}to{width:34px}}
+.pagehead h2{font-size:clamp(36px,5.4vw,58px);margin:14px 0 0;letter-spacing:-.045em;line-height:1.02}
+.pagehead h2 span{background:linear-gradient(94deg,var(--y),var(--amber),#fff2b0,var(--y));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
+.pagehead p{color:var(--mut);line-height:1.68;max-width:620px;margin:14px 0 0;font-size:15.5px}
+h1 .grad{background-size:220% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.hero>div:first-child>*{animation:pop .8s cubic-bezier(.22,1,.36,1) both}
+.hero>div:first-child>*:nth-child(2){animation-delay:.08s}.hero>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero>div:first-child>*:nth-child(4){animation-delay:.24s}.hero>div:first-child>*:nth-child(5){animation-delay:.32s}
+.phonewrap{animation:phoneFloat 7s ease-in-out infinite;perspective:1200px}
+@keyframes phoneFloat{50%{transform:translateY(-12px)}}
+.phone{will-change:transform}
+.p-bar i,.fill{position:relative;overflow:hidden}
+.fill::after,.p-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);animation:shimmer 2.4s ease-in-out infinite}
+@keyframes shimmer{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+#sparkLine{stroke-dasharray:980;stroke-dashoffset:980}
+.draw #sparkLine{animation:drawline 1.7s cubic-bezier(.22,1,.36,1) forwards}
+.draw #sparkArea{animation:fadein 1.2s .35s both}
+@keyframes drawline{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.navlinks a{position:relative}
+.navlinks a.active{color:#171200;background:linear-gradient(135deg,var(--y),var(--amber));font-weight:800;box-shadow:0 8px 22px rgba(253,206,0,.28)}
+.brand{cursor:pointer}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:16px}
+.quick a{text-decoration:none;color:var(--ink)}
+.quick .card{height:100%}
+.quick b{display:block;font-size:17px;letter-spacing:-.02em;margin:14px 0 6px}
+.quick .qic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(253,206,0,.18),rgba(255,255,255,.03));border:1px solid rgba(253,206,0,.32)}
+.quick .qic svg{width:21px;height:21px;stroke:var(--y)}
+.quick .go{color:var(--y);font-weight:800;font-size:13px;display:inline-flex;gap:7px;align-items:center;margin-top:12px;transition:gap .25s}
+.quick a:hover .go{gap:12px}
+button,.btn{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3.2);opacity:0}}
+.bottomnav{display:none}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:130}
+.toast{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+@media(max-width:1180px){.navlinks a:nth-child(n+6){display:none}}
+@media(max-width:860px){
+ .navlinks a{display:none!important}.badge{margin-left:auto}
+ main{padding-bottom:118px}
+ .bottomnav{display:flex;position:fixed;top:auto;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:110;justify-content:space-around;padding:10px 6px;border-radius:22px;background:rgba(10,13,17,.88);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--line);box-shadow:0 24px 54px rgba(0,0,0,.6)}
+ .bottomnav a{flex:1;display:grid;place-items:center;gap:3px;color:var(--dim);text-decoration:none;font-size:8.5px;font-weight:800;padding:6px 2px;border-radius:14px;transition:.25s}
+ .bottomnav a svg{width:20px;height:20px;stroke:currentColor}
+ .bottomnav a.active{color:#171200;background:linear-gradient(135deg,var(--y),var(--amber));transform:translateY(-4px);box-shadow:0 12px 26px rgba(253,206,0,.3)}
+ .toast{bottom:104px}
+ .pagehead{padding-top:38px}
+}
 </style></head>
 <body>
+<div class="aurora"><i></i><i></i><i></i></div><div class="stars"></div>
 <nav><div class="navin">
 <img class="logo" src="../assets/nexaforge-logo.png" alt="NexaForge">
 <div class="brand">Lumen<span>Vault</span><small>NEXAFORGE</small></div>
 <div class="navlinks">
-<a href="#dashboard">Dashboard</a><a href="#pockets-sec">Pockets</a><a href="#tools">Tools</a><a href="#how">How it works</a>
+<a href="#/dashboard">Dashboard</a><a href="#pockets-sec">Pockets</a><a href="#tools">Tools</a><a href="#/learn">How it works</a>
 <a href="https://github.com/NexaForgeLabs/LumenVault" target="_blank" rel="noopener">GitHub</a>
 <span class="badge"><span class="dot"></span>STELLAR TESTNET</span>
 </div></div></nav>
@@ -222,13 +299,13 @@ footer b{color:var(--ink)}footer .y{color:var(--y)}
 <h1>Money that<br>follows <span class="grad">your rules.</span></h1>
 <p class="lede">LumenVault splits your money into <b>goal pockets that lock until the target is met</b> and <b>allowance pockets with hard weekly caps</b> for family and team — enforced by a Soroban vault contract, not by willpower.</p>
 <div class="cta">
-<a class="btn" href="#dashboard">Open dashboard
+<a class="btn" href="#/dashboard">Open dashboard
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn ghost" href="#how">How it works</a>
+<a class="btn ghost" href="#/learn">How it works</a>
 </div>
 <div class="stats">
 <div><b>40</b><span>Wave issues</span></div>
-<div><b>11<em>/11</em></b><span>Tests passing</span></div>
+<div><b>14<em>/14</em></b><span>Tests passing</span></div>
 <div><b>24<em>h</em></b><span>Emergency wait</span></div>
 </div>
 </div>
@@ -614,7 +691,7 @@ function receiveLink(){const a=$('recvAddr').value.trim();if(!validG(a))return t
 const MQ=['Goal pockets lock on-chain','Allowance caps enforced','Add-only family links','Round-up savings','SEP-24 NGN off-ramp','Soroban vault','Passkey-ready','Stellar testnet'];
 $('marquee').innerHTML=MQ.concat(MQ).map(t=>`<span><b>//</b> ${t}</span>`).join('');
 render();bindGlow();syncSelects();emgState();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=4').catch(()=>{});
 async function passkeyCreate(){const out=$('pkOut');try{
  const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'LumenVault'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'lumenvault-user',displayName:'LumenVault user'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'preferred'},timeout:60000}});
  localStorage.setItem('lv-passkey',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
@@ -646,4 +723,154 @@ function lockNow(){let o=document.getElementById('lockOverlay');if(!o){o=documen
 function unlockWallet(){document.getElementById('lockOverlay').style.display='none';armLock();toast('Unlocked')}
 ['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(document.getElementById('lockOverlay')?.style.display!=='grid')armLock()},{passive:true}));
 skRender();recRender();armLock();
+
+/* ---------- SPA pages, routing, motion ---------- */
+(function(){
+const main=document.querySelector('main'),footer=main.querySelector('footer');
+const ROUTES=['home','dashboard','pockets','send','receive','activity','settings','learn'];
+const pageEls={};
+ROUTES.forEach(r=>{const sec=document.createElement('section');sec.className='page';sec.id='page-'+r;sec.dataset.page=r;
+ main.insertBefore(sec,footer);pageEls[r]=sec});
+const move=(el,r)=>{if(el)pageEls[r].appendChild(el)};
+const head=(r,kick,title,sub)=>{const d=document.createElement('div');d.className='pagehead';
+ d.innerHTML=`<span class="kick">${kick}</span><h2>${title}</h2><p>${sub}</p>`;pageEls[r].appendChild(d);return d};
+const sects=[...main.querySelectorAll(':scope > .sect')];
+const pairs=sects.map(s=>[s,s.nextElementSibling]);
+const cardsOf=pair=>pair&&pair[1]?[...pair[1].querySelectorAll(':scope > .card')]:[];
+const byHead=(pair,text)=>cardsOf(pair).find(c=>c.querySelector('h2')&&c.querySelector('h2').textContent.trim()===text);
+/* home */
+move(main.querySelector('.hero'),'home');
+move(main.querySelector('.promise'),'home');
+move(main.querySelector('.marquee'),'home');
+/* dashboard */
+move(pairs[0][0],'dashboard');move(pairs[0][1],'dashboard');
+const quick=document.createElement('div');quick.className='quick';
+quick.innerHTML=[['pockets','Pockets','Goal locks and allowance caps','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>'],
+ ['send','Send','People, fees upfront, swap preview','<path d="M5 12h14M13 6l6 6-6 6"/>'],
+ ['receive','Receive','SEP-7 links and family top-ups','<path d="M12 4v13M6 12l6 6 6-6M5 21h14"/>'],
+ ['settings','Security','Passkey, session keys, recovery','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>']]
+ .map(q=>`<a href="#/${q[0]}"><div class="card"><div class="qic">${svg(q[3])}</div><b>${q[1]}</b><p class="muted" style="margin:0">${q[2]}</p><span class="go">Open <span>→</span></span></div></a>`).join('');
+pageEls.dashboard.appendChild(quick);
+/* pockets: list + create + round-up + templates/helper + emergency/certificate */
+move(pairs[1][0],'pockets');move(pairs[1][1],'pockets');
+const toolsGrid=document.createElement('section');toolsGrid.className='grid';pageEls.pockets.appendChild(toolsGrid);
+toolsGrid.appendChild(byHead(pairs[2],'Create pocket'));toolsGrid.appendChild(byHead(pairs[2],'Round-up savings'));
+move(pairs[3][0],'pockets');
+const tplGrid=document.createElement('section');tplGrid.className='grid';pageEls.pockets.appendChild(tplGrid);
+tplGrid.appendChild(byHead(pairs[3],'Start from a template'));tplGrid.appendChild(byHead(pairs[3],'Save helper'));
+const famGrid=document.createElement('section');famGrid.className='grid';pageEls.pockets.appendChild(famGrid);
+famGrid.appendChild(byHead(pairs[4],'Emergency unlock'));famGrid.appendChild(byHead(pairs[4],'Goal certificate'));
+/* send */
+head('send','Send','Send to <span>people</span>','Names, not long addresses. Fees, quotes and minimum received shown before you confirm — never after.');
+const sendGrid=document.createElement('section');sendGrid.className='grid';pageEls.send.appendChild(sendGrid);
+sendGrid.appendChild(byHead(pairs[5],'Contacts'));sendGrid.appendChild(byHead(pairs[5],'Send preview'));
+sendGrid.appendChild(byHead(pairs[7],'Swap preview'));sendGrid.appendChild(byHead(pairs[2],'NGN off-ramp'));
+/* receive */
+head('receive','Receive','Receiving is <span>the easy direction</span>','Share a payment request, resolve a human federation address, or let family top up a pocket add-only.');
+const recvGrid=document.createElement('section');recvGrid.className='grid';pageEls.receive.appendChild(recvGrid);
+recvGrid.appendChild(byHead(pairs[5],'Receive'));recvGrid.appendChild(byHead(pairs[2],'Federation lookup'));
+recvGrid.appendChild(byHead(pairs[4],'Family support link'));
+/* activity */
+move(pairs[10][0],'activity');move(pairs[10][1],'activity');
+/* settings: account + trustlines + passkey check + security layer */
+head('settings','Settings','Account &amp; <span>security</span>','Real testnet reads, a real device passkey, small session keys and guardian recovery. Roadmap items are labelled, never faked.');
+const acctGrid=document.createElement('section');acctGrid.className='grid';pageEls.settings.appendChild(acctGrid);
+acctGrid.appendChild(byHead(pairs[2],'Stellar testnet account'));acctGrid.appendChild(byHead(pairs[2],'Trustlines'));
+acctGrid.appendChild(byHead(pairs[3],'Passkey check'));
+move(pairs[7][0],'settings');
+const secGrid=document.createElement('section');secGrid.className='grid';pageEls.settings.appendChild(secGrid);
+['Passkey wallet','Session keys','Guardian recovery','Inactivity lock','Verified assets'].forEach(t=>secGrid.appendChild(byHead(pairs[7],t)));
+/* learn */
+move(pairs[6][0],'learn');move(pairs[6][1],'learn');
+move(pairs[8][0],'learn');move(pairs[8][1],'learn');
+move(pairs[9][0],'learn');move(pairs[9][1],'learn');
+/* drop emptied originals */
+[pairs[2],pairs[3],pairs[4],pairs[5],pairs[7]].forEach(pair=>{if(pair[0])pair[0].remove();if(pair[1])pair[1].remove()});
+/* renumber kicks */
+const kicks={dashboard:'Dashboard',pockets:'Pockets',activity:'Activity'};
+Object.entries(kicks).forEach(([r,t])=>{const k=pageEls[r].querySelector('.sect .kick');if(k)k.textContent=t});
+/* nav */
+const LABELS={home:'Home',dashboard:'Dashboard',pockets:'Pockets',send:'Send',receive:'Receive',activity:'Activity',settings:'Settings',learn:'Learn'};
+document.querySelector('.navlinks').innerHTML=ROUTES.map(r=>`<a href="#/${r}" data-route="${r}">${LABELS[r]}</a>`).join('')
+ +'<a href="https://github.com/NexaForgeLabs/LumenVault" target="_blank" rel="noopener">GitHub</a>'
+ +'<span class="badge"><span class="dot"></span>STELLAR TESTNET</span>';
+document.querySelector('.brand').addEventListener('click',()=>{location.hash='#/home'});
+const BICONS={home:'<path d="M4 11l8-7 8 7v9H4z"/>',dashboard:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ pockets:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ receive:'<path d="M12 4v13M6 12l6 6 6-6M5 21h14"/>',activity:'<path d="M4 12h4l2.5-6 4 12L17 12h3"/>',
+ settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const bn=document.createElement('nav');bn.className='bottomnav';
+bn.innerHTML=['home','dashboard','pockets','send','receive','activity','settings'].map(r=>
+ `<a href="#/${r}" data-route="${r}">${svg(BICONS[r])}${LABELS[r]}</a>`).join('');
+document.body.appendChild(bn);
+/* phone actions + phone nav become routes */
+const phoneRoutes=['receive','send','pockets','activity'];
+document.querySelectorAll('.p-actions > div').forEach((d,i)=>{d.style.cursor='pointer';
+ d.addEventListener('click',()=>{location.hash='#/'+phoneRoutes[i]})});
+const pNavRoutes=['home','pockets','send','settings'];
+document.querySelectorAll('.p-nav > span').forEach((d,i)=>{d.style.cursor='pointer';
+ d.addEventListener('click',()=>{location.hash='#/'+pNavRoutes[i]})});
+let current='';
+function show(r){
+ ROUTES.forEach(x=>pageEls[x].classList.toggle('active',x===r));
+ document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===r));
+ document.querySelectorAll('.p-nav > span').forEach((d,i)=>d.classList.toggle('on',pNavRoutes[i]===r));
+ document.title='LumenVault — '+LABELS[r];
+ const page=pageEls[r];
+ page.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+ page.querySelectorAll(':scope > .sect, :scope > .pagehead, .card').forEach((el,i)=>{
+  el.style.setProperty('--d',(Math.min(i,14)*55)+'ms');
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')});
+ if(r==='dashboard'||r==='home'){shownTotal=0;dashboard();
+  const dash=page.querySelector('.dash');if(dash){dash.classList.remove('draw');void dash.offsetWidth;dash.classList.add('draw')}}
+ bindGlow();current=r;
+}
+function route(){
+ const h=location.hash.replace(/^#\/?/,'');
+ if(h.startsWith('support=')){show('pockets');window.scrollTo({top:0});
+  toast('Add-only support link for '+decodeURIComponent(h.slice(8))+' — family can top up, never take');return}
+ const legacy={'':'home',dashboard:'dashboard','pockets-sec':'pockets',tools:'settings',how:'learn'};
+ const r=ROUTES.includes(h)?h:(legacy[h]||'home');
+ const go=()=>{show(r);window.scrollTo({top:0,behavior:'instant'})};
+ if(current&&current!==r&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.startViewTransition(go)}else go();
+}
+addEventListener('hashchange',route);route();
+/* scroll progress + cursor glow */
+const prog=document.createElement('div');prog.id='progress';document.body.appendChild(prog);
+addEventListener('scroll',()=>{const m=document.documentElement;
+ prog.style.width=(m.scrollTop/(m.scrollHeight-m.clientHeight||1)*100)+'%'},{passive:true});
+const glow=document.createElement('div');glow.id='glow';document.body.appendChild(glow);
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+/* phone 3D tilt */
+const phone=document.querySelector('.phone'),wrap=document.querySelector('.phonewrap');
+if(phone&&wrap&&matchMedia('(pointer:fine)').matches){
+ wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  phone.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+ wrap.addEventListener('pointerleave',()=>{phone.style.transform=''});
+}
+/* button ripple */
+document.addEventListener('click',e=>{const b=e.target.closest('button,.btn');if(!b)return;
+ const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+ const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+ s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+ b.appendChild(s);setTimeout(()=>s.remove(),650)});
+/* confetti on deposit / create */
+const cv=document.createElement('canvas');cv.id='confetti';document.body.appendChild(cv);
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+ const cols=['#fdce00','#ff9d00','#3ddc97','#6ea8ff','#ffffff'];
+ const ps=Array.from({length:90},()=>({x:innerWidth/2+(Math.random()-.5)*320,y:innerHeight*.62,
+  vx:(Math.random()-.5)*11,vy:-Math.random()*11-5,s:Math.random()*7+4,c:cols[Math.random()*cols.length|0],
+  r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3}));
+ let t0=performance.now();
+ (function frame(t){ctx.clearRect(0,0,cv.width,cv.height);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);ctx.restore()});
+  if(t-t0<1500)requestAnimationFrame(frame);else ctx.clearRect(0,0,cv.width,cv.height)})(t0)}
+const _dep=dep;dep=function(i){_dep(i);confetti()};
+const _add=addPocket;addPocket=function(){const n=pockets.length;_add();if(pockets.length>n)confetti()};
+const _tpl=useTemplate;useTemplate=function(i){_tpl(i);confetti()};
+})();
 </script></body></html>

@@ -38,6 +38,9 @@ contract, not by willpower.
   guardian recovery with 3-day cancelable timelock, inactivity lock, swap preview
   with minimum-received, verified-asset issuer checks (Veil-inspired, adapted;
   on-chain __check_auth enforcement stated honestly as roadmap in-app), enforced-vs-not-yet notes and plain FAQ
+- Multi-page SPA (hash routing): Home, Dashboard, Pockets, Send, Receive,
+  Activity, Settings/Security and Learn — each its own animated view with
+  page transitions, staggered cards, confetti, phone tilt and bottom nav
 - Error redaction (secrets never shown), PWA manifest + service worker
 - Soroban vault contract with goal locks + allowance caps (unit-tested)
 
