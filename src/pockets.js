@@ -54,3 +54,35 @@ export function roundUpSaving(amountStroops, unitStroops = STROOPS) {
   const remainder = amount % unit;
   return remainder === 0n ? 0n : unit - remainder;
 }
+
+// --- Save helper: weekly amount needed to hit a goal by a date ---
+export function weeklyNeeded(pocket, targetDateSeconds, nowSeconds) {
+  const remaining = pocket.target > pocket.balance ? pocket.target - pocket.balance : 0n;
+  if (remaining === 0n) return 0n;
+  const weeks = Math.max(1, Math.ceil((targetDateSeconds - nowSeconds) / 604800));
+  return (remaining + BigInt(weeks) - 1n) / BigInt(weeks);
+}
+
+// --- Emergency unlock: request, wait, cancel anytime during the wait ---
+export const EMERGENCY_WAIT_SECONDS = 24 * 3600;
+export function requestEmergencyUnlock(pocket, nowSeconds) {
+  pocket.emergencyUnlockAt = nowSeconds + EMERGENCY_WAIT_SECONDS;
+  return pocket.emergencyUnlockAt;
+}
+export function cancelEmergencyUnlock(pocket) { pocket.emergencyUnlockAt = 0; }
+export function emergencyUnlockReady(pocket, nowSeconds) {
+  return !!pocket.emergencyUnlockAt && nowSeconds >= pocket.emergencyUnlockAt;
+}
+
+// --- Goal certificate eligibility: target met ---
+export function certificateReady(pocket) {
+  return pocket.kind === "goal" && pocket.target > 0n && pocket.balance >= pocket.target;
+}
+
+export const POCKET_TEMPLATES = [
+  { name: "🏠 Rent", kind: "goal", target: 500 },
+  { name: "🎓 School fees", kind: "goal", target: 300 },
+  { name: "🏪 Business stock", kind: "goal", target: 400 },
+  { name: "🆘 Emergency", kind: "goal", target: 200 },
+  { name: "👩 Family allowance", kind: "allowance", target: 50 },
+];

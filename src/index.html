@@ -117,6 +117,16 @@ footer b{color:var(--y)}
  .grid{grid-template-columns:1fr}main{padding:0 14px 70px}
  button{padding:13px 16px}.flow b{font-size:12.5px;padding:8px 11px}
 }
+
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px;text-align:left}
+.promise .card{padding:18px}.promise b{font-size:16px}.promise p{margin:6px 0 0}
+.tpl{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+details{border-bottom:1px solid rgba(255,255,255,.08);padding:15px 2px}details summary{cursor:pointer;font-weight:800}
+details p{color:var(--mut);line-height:1.65}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.stepnum{width:38px;height:38px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-weight:950;margin-bottom:12px}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.honest{grid-template-columns:1fr}}
+.honest li{color:var(--mut);line-height:1.7}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
@@ -134,6 +144,12 @@ footer b{color:var(--y)}
 <p class="sub">Goal pockets that lock until the target is met, allowance pockets with weekly caps for family and team, round-up savings on every spend — enforced by a Soroban vault, cash-out locally via SEP-24 anchors.</p>
 <div class="flow"><b>👛 Wallet</b><i>→</i><b>🎯 Goal pocket</b><i>→</i><b>🔒 Lock / cap</b><i>→</i><b>👨‍👩‍👧 Allowance</b><i>→</i><b>🏦 NGN off-ramp</b></div>
 <div class="ticker"><div id="tick"></div></div>
+<div class="promise">
+<div class="card"><b>👆 Open it with you, not words</b><p class="muted">Passkey-ready design: fingerprint or face approves, no seed phrase to write down and lose. Demo checks your device below.</p></div>
+<div class="card"><b>🔒 Locked means locked</b><p class="muted">Goal pockets refuse early withdrawal — even from you on impulse. Real emergency? Request, wait 24 hours, cancel anytime.</p></div>
+<div class="card"><b>👨‍👩‍👧 Family can add, never take</b><p class="muted">Share a support link for a pocket. People can top it up; only the owner can ever open it.</p></div>
+<div class="card"><b>🧾 Proof, not promises</b><p class="muted">Every action ends with a record you can check, and finished goals earn a shareable certificate.</p></div>
+</div>
 </section>
 
 <section class="dash reveal" id="dashboard">
@@ -179,6 +195,58 @@ footer b{color:var(--y)}
 <div class="card reveal"><h2>🔗 Trustlines</h2><p class="muted">USDC testnet is checked live above. Adding one needs wallet signing — a Wave issue, not faked here.</p><div id="trust" class="muted">Check an account first.</div></div>
 </section>
 
+
+<div class="sect reveal" id="helper"><h2>Save <span>small-small</span></h2></div>
+<section class="grid">
+<div class="card reveal"><h2>🎯 Start from a template</h2><p class="muted">One tap creates a ready pocket. Edit amounts by depositing as you go.</p><div class="tpl" id="templates"></div></div>
+<div class="card reveal"><h2>🧮 Save helper</h2><p class="muted">Pick a goal and a date — we tell you the weekly amount. Miss a week, the number adjusts.</p>
+<select id="helperPocket"></select><input id="helperDate" type="date"><button onclick="saveHelper()">Calculate weekly save</button><div id="helperOut" class="amt"></div><p class="muted" id="streak"></p></div>
+<div class="card reveal"><h2>👆 Passkey check</h2><p class="muted">Does this device support fingerprint / face passkeys?</p><button onclick="passkeyCheck()">Check this device</button><div id="passkeyOut" class="muted">Not checked yet. Honest note: passkey signing is roadmap here, not faked as live.</div></div>
+</section>
+
+<div class="sect reveal"><h2>Family, emergency <span>&amp; proof</span></h2></div>
+<section class="grid">
+<div class="card reveal"><h2>💛 Family support link</h2><p class="muted">Add-only: anyone with the link can top up a pocket, nobody can withdraw from it.</p>
+<select id="supportPocket"></select><button onclick="supportLink()">Create support link</button><input id="supportOut" readonly placeholder="Your add-only link appears here"><button class="ghost" onclick="copySupport()">Copy link</button></div>
+<div class="card reveal"><h2>🆘 Emergency unlock</h2><p class="muted">Locked goal, real emergency: request now, it opens after a 24-hour wait. Cancel anytime during the wait — pressure-proof by design.</p>
+<select id="emgPocket"></select><button onclick="emgRequest()">Request emergency unlock</button><button class="ghost" onclick="emgCancel()">Cancel request</button><div id="emgOut" class="muted"></div></div>
+<div class="card reveal"><h2>🏆 Goal certificate</h2><p class="muted">Finished a goal? Download proof you saved it and completed it.</p>
+<select id="certPocket"></select><button onclick="certificate()">Download certificate</button><div id="certOut" class="muted"></div></div>
+</section>
+
+<div class="sect reveal"><h2>Send to <span>people</span></h2></div>
+<section class="grid">
+<div class="card reveal"><h2>📇 Contacts</h2><p class="muted">Save people by name — “Mama”, “Landlord” — instead of pasting long addresses.</p>
+<input id="cname" placeholder="Name e.g. Mama"><input id="caddr" placeholder="G… address or name*domain"><button onclick="addContact()">Save contact</button><div id="contacts" class="muted"></div></div>
+<div class="card reveal"><h2>💸 Send preview</h2><p class="muted">Fee shown before you confirm, never after. Preview only on testnet demo.</p>
+<select id="sendTo"></select><input id="sendAmt" type="number" min="0" value="50"><button onclick="sendPreview()">Preview send</button><div id="sendOut" class="muted"></div></div>
+<div class="card reveal"><h2>📥 Receive</h2><p class="muted">Share a payment request link (SEP-7) or copy your address — receiving is the easy direction.</p>
+<input id="recvAddr" placeholder="Your G… address"><input id="recvAmt" type="number" min="0" value="25"><button onclick="receiveLink()">Create request link</button><input id="recvOut" readonly placeholder="web+stellar:pay?…"></div>
+</section>
+
+<div class="sect reveal"><h2>How it <span>works</span></h2></div>
+<section class="steps">
+<div class="card reveal"><div class="stepnum">1</div><b>Create your vault</b><p class="muted">Passkey-ready, non-custodial. No 12 words on paper to hide and pray over.</p></div>
+<div class="card reveal"><div class="stepnum">2</div><b>Split into pockets</b><p class="muted">Rent, school, business, family allowance — each with its own target, lock or weekly cap.</p></div>
+<div class="card reveal"><div class="stepnum">3</div><b>Save small-small</b><p class="muted">Round-ups, weekly helper, family top-ups. The lock stops impulse spending.</p></div>
+<div class="card reveal"><div class="stepnum">4</div><b>Open on your day</b><p class="muted">Target met or date reached: withdraw, cash out locally via SEP-24, keep the certificate.</p></div>
+</section>
+
+<div class="sect reveal"><h2>Honest <span>notes</span></h2></div>
+<section class="honest">
+<div class="card reveal"><h2>✅ Enforced by design</h2><ul><li>Goal lock refuses early withdrawal</li><li>Allowance weekly cap is a hard ceiling</li><li>Support links are add-only</li><li>Emergency unlock waits 24h, cancelable</li><li>Auto-save uses a capped, expiring allowance — never your whole wallet</li></ul></div>
+<div class="card reveal"><h2>⚠️ Not yet / limits</h2><ul><li>Stellar testnet only, test money, unaudited</li><li>Passkey + guardian recovery: roadmap, device check above</li><li>NGN cash-out needs a licensed anchor partner</li><li>Stellar balances are public on the explorer</li><li>Round-ups are demo until linked to real spending</li></ul></div>
+</section>
+
+<div class="sect reveal"><h2>Questions, <span>answered plainly</span></h2></div>
+<section class="card reveal">
+<details><summary>Can family steal from my pocket?</summary><p>No. Support links only put money in. Opening a pocket is owner-only.</p></details>
+<details><summary>Can I open a locked goal early?</summary><p>Not on impulse. Emergency unlock makes you wait 24 hours, and you can cancel during the wait.</p></details>
+<details><summary>What if I lose my phone?</summary><p>Guardian recovery is on the roadmap: trusted people you choose help you recover, with a waiting period so it cannot be rushed in secret.</p></details>
+<details><summary>Is this real money?</summary><p>Not yet — testnet demo with test money, deliberately, before real funds are ever involved.</p></details>
+<details><summary>What is a capped auto-save?</summary><p>Like giving a trusted person small cash for one errand, not your house key: a weekly limit, an expiry, revoke anytime.</p></details>
+</section>
+
 <div class="sect reveal"><h2>Recent <span>activity</span></h2></div>
 <section class="card reveal"><div class="activity" id="activity"></div></section>
 
@@ -203,7 +271,7 @@ let filter='all', shownTotal=0;
 const COLORS=['#fdce00','#ff9d00','#7ee787','#8ab8ff','#ff7ab8','#b48aff'];
 const ICONS={goal:'🎯',allowance:'👨‍👩‍👧',free:'💸'};
 function log(ic,t,s,v){activity.unshift({ic,t,s,v});activity=activity.slice(0,8);localStorage.setItem('lv-activity',JSON.stringify(activity))}
-function save(){localStorage.setItem('lv-pockets',JSON.stringify(pockets));render()}
+function save(){localStorage.setItem('lv-pockets',JSON.stringify(pockets));render();if(typeof syncSelects==='function')syncSelects()}
 function countUp(el,to){const from=shownTotal,t0=performance.now();
  (function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(2);if(k<1)requestAnimationFrame(step)})(t0);shownTotal=to}
 function spark(total){const pts=Array.from({length:14},(_,i)=>{const k=i/13;return[8+k*504,74-k*52-Math.sin(k*9+total)*7-k*k*8]});
@@ -315,6 +383,51 @@ function confLoop(){cx.clearRect(0,0,cc.width,cc.height);parts=parts.filter(p=>p
   cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.max(0,p.life);
   cx.fillStyle=p.col;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cx.restore()});
  if(parts.length)requestAnimationFrame(confLoop);else cx.clearRect(0,0,cc.width,cc.height)}
-render();bindGlow();
+
+/* --- plain-language savings features --- */
+const TEMPLATES=[['🏠 Rent','goal',500],['🎓 School fees','goal',300],['🏪 Business stock','goal',400],['🆘 Emergency','goal',200],['👩 Family allowance','allowance',50]];
+$('templates').innerHTML=TEMPLATES.map((t,i)=>`<button class="ghost" onclick="useTemplate(${i})">${t[0]} · ${t[2]}</button>`).join('');
+function useTemplate(i){const t=TEMPLATES[i];pockets.push({name:t[0],kind:t[1],target:t[2],balance:0,drawn:0});log('🎯','Template pocket created',t[0],' +0.00'.trim());save();syncSelects();burst();toast(t[0]+' pocket created')}
+function fillSelect(id,filterFn){const el=$(id);if(!el)return;const cur=el.value;
+ el.innerHTML=pockets.map((p,i)=>({p,i})).filter(x=>!filterFn||filterFn(x.p)).map(x=>`<option value="${x.i}">${esc(x.p.name)}</option>`).join('')||'<option value="">No pockets</option>';
+ if(cur)el.value=cur}
+function syncSelects(){fillSelect('helperPocket',p=>p.kind==='goal');fillSelect('supportPocket');fillSelect('emgPocket',p=>p.kind==='goal');fillSelect('certPocket',p=>p.kind==='goal');
+ const cs=JSON.parse(localStorage.getItem('lv-contacts')||'[]');
+ $('sendTo').innerHTML=cs.map(c=>`<option>${esc(c.name)}</option>`).join('')||'<option>No contacts yet</option>';
+ $('contacts').innerHTML=cs.length?cs.map(c=>`<div>📇 <b>${esc(c.name)}</b> <span style="overflow-wrap:anywhere">${esc(c.addr)}</span></div>`).join(''):'No contacts saved yet.';
+ const weeks=JSON.parse(localStorage.getItem('lv-streak')||'0');$('streak').textContent=weeks?`🔥 ${weeks}-week saving streak`:'Deposit weekly to build your streak 🔥'}
+function saveHelper(){const p=pockets[+$('helperPocket').value];if(!p)return toast('Create a goal pocket first');
+ const d=$('helperDate').value?new Date($('helperDate').value).getTime():Date.now()+10*6048e5;
+ const weeks=Math.max(1,Math.ceil((d-Date.now())/6048e5)),rem=Math.max(0,p.target-p.balance);
+ $('helperOut').textContent=rem===0?'Goal reached 🎉':(rem/weeks).toFixed(2)+' USDC / week';
+ toast(rem===0?'Already there':`Save ${(rem/weeks).toFixed(2)} USDC weekly for ${weeks} weeks`)}
+async function passkeyCheck(){const out=$('passkeyOut');
+ try{const ok=window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+  out.textContent=ok?'✅ This device supports fingerprint/face passkeys. Passkey signing is roadmap — not faked as live.':'⚠️ No platform passkey authenticator found on this device.'}
+ catch(e){out.textContent='⚠️ Passkey check unavailable: '+e.message}}
+function supportLink(){const p=pockets[+$('supportPocket').value];if(!p)return toast('No pocket selected');
+ const link=location.origin+location.pathname+'#support='+encodeURIComponent(p.name);
+ $('supportOut').value=link;toast('Add-only support link ready 💛')}
+function copySupport(){if(!$('supportOut').value)supportLink();navigator.clipboard&&navigator.clipboard.writeText($('supportOut').value);toast('Support link copied')}
+function emgState(){const p=pockets[+$('emgPocket').value];if(!p){$('emgOut').textContent='';return}
+ $('emgOut').textContent=p.emergencyUnlockAt?('⏳ Emergency unlock opens '+new Date(p.emergencyUnlockAt).toLocaleString()+' — cancel anytime before then.'):'No emergency request running.'}
+function emgRequest(){const p=pockets[+$('emgPocket').value];if(!p)return toast('No goal pocket');
+ p.emergencyUnlockAt=Date.now()+24*3600e3;save();emgState();toast('🆘 Requested — 24-hour wait started')}
+function emgCancel(){const p=pockets[+$('emgPocket').value];if(!p)return;p.emergencyUnlockAt=0;save();emgState();toast('Emergency unlock cancelled, pocket stays locked 🔒')}
+function certificate(){const p=pockets[+$('certPocket').value];if(!p)return toast('No goal pocket');
+ if(!(p.target>0&&p.balance>=p.target)){$('certOut').textContent=`Not yet — ${p.balance.toFixed(2)} of ${p.target} USDC. Keep saving small-small.`;return}
+ const txt=`LUMENVAULT GOAL CERTIFICATE\nPocket: ${p.name}\nSaved: ${p.balance.toFixed(2)} USDC (target ${p.target})\nCompleted: ${new Date().toLocaleDateString()}\nStellar testnet demo · NexaForge`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='lumenvault-certificate.txt';a.click();
+ $('certOut').textContent='🏆 Certificate downloaded — proof you finished.';burst()}
+function addContact(){const n=$('cname').value.trim(),a=$('caddr').value.trim();if(!n||!a)return toast('Name and address required');
+ const cs=JSON.parse(localStorage.getItem('lv-contacts')||'[]');cs.push({name:n,addr:a});
+ localStorage.setItem('lv-contacts',JSON.stringify(cs));$('cname').value='';$('caddr').value='';syncSelects();toast('Contact saved 📇')}
+function sendPreview(){const to=$('sendTo').value,amt=Math.max(0,+$('sendAmt').value||0);
+ $('sendOut').innerHTML=`To <b>${esc(to)}</b>: <b>${amt.toFixed(2)} USDC</b><br>Network fee shown upfront: <b>0.00001 XLM</b><br>Approval: owner confirmation · then a public proof link. Preview only.`}
+function receiveLink(){const a=$('recvAddr').value.trim();if(!validG(a))return toast('Enter a valid G… address');
+ $('recvOut').value=`web+stellar:pay?destination=${a}&amount=${Math.max(0,+$('recvAmt').value||0)}&asset_code=USDC`;toast('Receive request link ready 📥')}
+syncSelects();emgState();
+
+render();bindGlow();syncSelects();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
