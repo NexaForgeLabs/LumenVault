@@ -1,4 +1,4 @@
-//! LumenVault: goal pockets with locks and allowance pockets with caps.
+//! Veyra: goal pockets with locks and allowance pockets with caps.
 //! The web app mirrors these rules; this contract is the source of truth.
 #![no_std]
 use soroban_sdk::{contract, contracterror, contractimpl, contracttype, Address, Env, String, Symbol};
@@ -38,10 +38,10 @@ pub struct Pocket {
 }
 
 #[contract]
-pub struct LumenVault;
+pub struct Veyra;
 
 #[contractimpl]
-impl LumenVault {
+impl Veyra {
     pub fn create_pocket(
         env: Env,
         owner: Address,
@@ -129,8 +129,8 @@ mod test {
     fn goal_lock_and_allowance_cap() {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register(LumenVault, ());
-        let client = LumenVaultClient::new(&env, &contract_id);
+        let contract_id = env.register(Veyra, ());
+        let client = VeyraClient::new(&env, &contract_id);
         let owner = Address::generate(&env);
         let rent = Symbol::new(&env, "rent");
         client.create_pocket(

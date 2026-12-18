@@ -1,6 +1,6 @@
 # Architecture
 
-- `contracts/lumenvault` — Soroban contract: pockets (goal/allowance/free),
+- `contracts/veyra` — Soroban contract: pockets (goal/allowance/free),
   locks, per-period caps. Source of truth for balances and rules.
 - `src/pockets.js` — pure pocket logic mirrored in the web app, unit-tested.
 - `src/index.html` / `src/server.js` — PWA shell (low-data first).

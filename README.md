@@ -46,7 +46,8 @@ contract, not by willpower.
 
 ## Live demo
 
-Live: https://nexaforgelabs.github.io/VEYRA/?v=7 — installable PWA, testnet only.
+Live: https://nexaforge-lumenvault.vercel.app — installable PWA, testnet only.
+Mirror: https://nexaforgelabs.github.io/VEYRA/
 
 ## On-chain proof (Stellar testnet, deployed 2026-12-17)
 
@@ -62,13 +63,13 @@ Live: https://nexaforgelabs.github.io/VEYRA/?v=7 — installable PWA, testnet on
 - SEP-24 anchor deposit/withdrawal (NGN off-ramp) inside the pocket flow
 - Ajo circle pockets: rotating group savings with on-chain payout order
 - Scheduled auto-save rules and round-ups from incoming payments
-- Federation addresses (`name*lumenvault...`) and contact book
+- Federation addresses (`name*veyra...`) and contact book
 - Soroban vault audit + mainnet launch
 
 ## Layout
 
 ```
-contracts/lumenvault/   Soroban vault: pockets, locks, allowances
+contracts/veyra/   Soroban vault: pockets, locks, allowances
 src/                    Web app (PWA) + pocket logic
 docs/                   Architecture, security model, Wave backlog
 ```
@@ -84,7 +85,7 @@ npm run dev       # local web app
 Contract (requires Rust + stellar CLI):
 
 ```bash
-cd contracts/lumenvault
+cd contracts/veyra
 cargo test
 stellar contract build
 ```

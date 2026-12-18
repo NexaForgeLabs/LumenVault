@@ -580,6 +580,31 @@ body.light input,body.light select{background:#fff}
 .hero-copy>*:nth-child(4){animation-delay:.15s}.hero-copy>*:nth-child(5){animation-delay:.2s}
 .toast{opacity:0;pointer-events:none}.toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}html{scroll-behavior:auto}}
+/* dangling movable cards (VEYRA) */
+.demo-stage{position:relative;perspective:1200px;padding:26px 10px 34px}
+.demo-stage .demo{transform-style:preserve-3d;will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.demo-stage.tilting .demo{transition:transform .08s linear}
+.dangle{position:absolute;z-index:3;width:196px;background:rgba(32,37,31,.94);border:1px solid rgba(217,183,92,.4);border-radius:16px;padding:14px 16px 13px;box-shadow:0 26px 54px rgba(0,0,0,.5);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% -34px;animation:swing 5.5s ease-in-out infinite;will-change:transform,left,top}
+.dangle::before{content:"";position:absolute;left:50%;top:-36px;width:1px;height:36px;background:linear-gradient(180deg,transparent,rgba(217,183,92,.75))}
+.dangle::after{content:"";position:absolute;left:calc(50% - 4px);top:-5px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(217,183,92,.18)}
+.dangle:active{cursor:grabbing;animation-play-state:paused}
+.dangle.dragging{animation:none;box-shadow:0 34px 70px rgba(0,0,0,.6);border-color:var(--gold)}
+.dangle .tag2{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.dangle b{display:block;font-size:14.5px;margin:5px 0 2px;letter-spacing:-.01em}
+.dangle span{font-size:11.5px;color:var(--mut);line-height:1.45;display:block}
+.dangle .grip{position:absolute;right:10px;top:9px;color:var(--dim);font-size:13px;letter-spacing:2px;line-height:1}
+.dangle.a{left:-72px;top:5%}
+.dangle.b{right:-26px;bottom:2%;animation-delay:-2.7s;border-color:rgba(119,185,149,.45)}
+.dangle.b .tag2{color:var(--ok)}
+.dangle.b::before{background:linear-gradient(180deg,transparent,rgba(119,185,149,.75))}
+.dangle.b::after{background:var(--ok);box-shadow:0 0 0 3px rgba(119,185,149,.18)}
+@keyframes swing{0%,100%{rotate:-2.2deg}50%{rotate:2.2deg}}
+.dangle-hint{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+body.light .dangle{background:rgba(255,255,255,.96)}
+@media(max-width:980px){.dangle.a{left:0}.dangle.b{right:0}}
+@media(max-width:640px){.demo-stage{padding:30px 2px 40px}.dangle{width:158px;padding:11px 13px}.dangle b{font-size:13px}.dangle.a{left:-4px;top:0}.dangle.b{right:-4px;bottom:16px}.dangle-hint{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.dangle{animation:none}}
+
 </style></head>
 <body><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="aurora"><i></i><i></i><i></i></div><div class="stars"></div>
@@ -588,7 +613,7 @@ body.light input,body.light select{background:#fff}
 <div class="brand">VEYRA<small>SAVE WITH INTENTION</small></div>
 <div class="navlinks liquid-glass">
 <a href="#/dashboard">Dashboard</a><a href="#pockets-sec">Pockets</a><a href="#tools">Tools</a><a href="#/learn">How it works</a>
-<a href="https://github.com/NexaForgeLabs/LumenVault" target="_blank" rel="noopener">GitHub</a>
+<a href="https://github.com/NexaForgeLabs/VEYRA" target="_blank" rel="noopener">GitHub</a>
 <span class="badge"><span class="dot"></span>STELLAR TESTNET</span>
 </div>
 <button class="menu-btn liquid-glass" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -607,7 +632,10 @@ body.light input,body.light select{background:#fff}
 </div>
 <div class="hero-proof"><span><b>Testnet</b> Stellar + Soroban vault</span><span><b>24h</b> emergency wait</span><span><b>Add-only</b> family links</span></div>
 </div>
-<div class="demo" aria-label="Interactive savings pocket demonstration">
+<div class="demo-stage" id="demoStage">
+<div class="dangle a" data-dangle role="button" tabindex="0" aria-label="Goal pocket card. Drag to move, double tap to reset."><i class="grip" aria-hidden="true">⠿</i><span class="tag2">Goal pocket</span><b>Rent · locked</b><span>Opens only at 500 USDC</span></div>
+<div class="dangle b" data-dangle role="button" tabindex="0" aria-label="Allowance card. Drag to move, double tap to reset."><i class="grip" aria-hidden="true">⠿</i><span class="tag2">Allowance</span><b>Weekly cap enforced</b><span>Family can add, never take</span></div>
+<div class="demo" id="demoCard" aria-label="Interactive savings pocket demonstration">
 <div class="demo-top"><div><span class="demo-k">Available balance</span><b class="demo-bal"><span id="phoneTotal">0.00</span> <small>USDC</small></b><span class="demo-sub" id="phoneDelta">Across your pockets · testnet demo</span></div><span class="badge"><span class="dot"></span>TESTNET</span></div>
 <div id="phonePockets" class="demo-pockets"></div>
 <div class="demo-try">
@@ -616,6 +644,8 @@ body.light input,body.light select{background:#fff}
 <p id="demoMsg">Rent is locked until its target. Move the slider to see the pocket respond.</p>
 </div>
 <div class="demo-lock"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Locked means locked.</b> Early withdrawal is refused by the vault rules — even from you.</span></div>
+</div>
+<span class="dangle-hint">Drag the hanging cards · double-tap resets</span>
 </div>
 </section>
 
@@ -1354,6 +1384,62 @@ addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.client
    const off=localStorage.getItem('veyra-notif')!=='off';
    localStorage.setItem('veyra-notif',off?'off':'on');
    e.target.textContent='Notifications: '+(off?'off':'on');toast('Preference saved')};}
+})();
+</script>
+
+<script>
+/* dangling movable cards + demo tilt */
+(function(){
+ const stage=document.getElementById('demoStage'),card=document.getElementById('demoCard');
+ if(!stage||!card)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* 3D tilt (fine pointers only, never while using the slider) */
+ if(matchMedia('(pointer:fine)').matches&&!reduced){
+  stage.addEventListener('pointermove',e=>{
+   if(e.target.closest('input,button,a,[data-dangle]'))return;
+   const r=stage.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   stage.classList.add('tilting');
+   card.style.transform=`rotateY(${(x*9).toFixed(2)}deg) rotateX(${(-y*7).toFixed(2)}deg) translateY(-4px)`;
+  });
+  stage.addEventListener('pointerleave',()=>{stage.classList.remove('tilting');card.style.transform='';});
+ }
+ /* drag the hanging cards anywhere inside the stage; double-tap/click resets */
+ stage.querySelectorAll('[data-dangle]').forEach(el=>{
+  const home={left:el.style.left,top:el.style.top,right:el.style.right,bottom:el.style.bottom};
+  let drag=null,lastTap=0;
+  el.addEventListener('pointerdown',e=>{
+   const now=Date.now();
+   if(now-lastTap<350){el.style.left=home.left;el.style.top=home.top;el.style.right=home.right;el.style.bottom=home.bottom;lastTap=0;return;}
+   lastTap=now;
+   const sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();
+   drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sr};
+   el.classList.add('dragging');
+   el.setPointerCapture(e.pointerId);
+   e.preventDefault();
+  });
+  el.addEventListener('pointermove',e=>{
+   if(!drag)return;
+   const sr=stage.getBoundingClientRect();
+   const maxX=sr.width-el.offsetWidth+16,maxY=sr.height-el.offsetHeight+10;
+   const x=Math.min(Math.max(e.clientX-sr.left-drag.dx,-16),maxX);
+   const y=Math.min(Math.max(e.clientY-sr.top-drag.dy,-6),maxY);
+   el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto';el.style.bottom='auto';
+  });
+  const end=()=>{drag=null;el.classList.remove('dragging');};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('keydown',e=>{
+   const step=e.shiftKey?24:8;let used=true;
+   const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+   let x=r.left-sr.left,y=r.top-sr.top;
+   if(e.key==='ArrowLeft')x-=step;else if(e.key==='ArrowRight')x+=step;
+   else if(e.key==='ArrowUp')y-=step;else if(e.key==='ArrowDown')y+=step;
+   else if(e.key==='Home'){el.style.left=home.left;el.style.top=home.top;el.style.right=home.right;el.style.bottom=home.bottom;}
+   else used=false;
+   if(used&&e.key!=='Home'){el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto';el.style.bottom='auto';}
+   if(used)e.preventDefault();
+  });
+ });
 })();
 </script>
 </body></html>
