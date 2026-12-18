@@ -1,52 +1,52 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>LumenVault — Money that follows your rules</title>
-<meta name="description" content="LumenVault by NexaForge: goal-pocket savings and family allowance wallet on Stellar. Locks and caps enforced by a Soroban vault.">
-<meta name="theme-color" content="#060809">
+<title>VEYRA — Save with intention. Spend with freedom.</title>
+<meta name="description" content="VEYRA: your money, organized into goals and allowances. Every pocket follows its own rules, enforced on Stellar by Soroban.">
+<meta name="theme-color" content="#101110">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="../assets/icon-192.png">
-<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="icon" href="../assets/veyra-192.png">
+<link rel="apple-touch-icon" href="../assets/veyra-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LumenVault">
-<meta property="og:title" content="LumenVault — Money that follows your rules">
-<meta property="og:description" content="Goal-pocket savings and family allowance wallet on Stellar, by NexaForge.">
-<meta property="og:image" content="https://nexaforgelabs.github.io/LumenVault/assets/icon-512.png">
+<meta name="apple-mobile-web-app-title" content="VEYRA">
+<meta property="og:title" content="VEYRA — Save with intention. Spend with freedom.">
+<meta property="og:description" content="Your money, organized into goals and allowances. Every pocket follows its own rules.">
+<meta property="og:image" content="https://nexaforge-lumenvault.vercel.app/assets/veyra-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#060809;--panel:#0b0e11;--panel2:#10141a;--line:rgba(255,255,255,.09);--ink:#f4f6f8;--mut:#98a2b3;--dim:#667085;--y:#fdce00;--amber:#ff9d00;--mint:#3ddc97;--blue:#6ea8ff;--red:#ff8a70;--r:20px}
+:root{--bg:#101110;--panel:#0b0e11;--panel2:#10141a;--line:rgba(255,255,255,.09);--ink:#EAE9E3;--mut:#999C94;--dim:#7C7F78;--y:#D9B75C;--amber:#B9974A;--mint:#77B995;--blue:#9DB4A6;--red:#D77C75;--r:20px}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-3;background:
  radial-gradient(900px 520px at 85% -10%,rgba(253,206,0,.16),transparent 60%),
  radial-gradient(760px 520px at -10% 30%,rgba(62,120,255,.10),transparent 60%),
- linear-gradient(180deg,#080a0c,#060809)}
+ linear-gradient(180deg,#080a0c,#101110)}
 body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
  background-size:72px 72px;mask-image:radial-gradient(1000px 640px at 50% 0%,#000 30%,transparent 78%)}
 ::selection{background:var(--y);color:#111}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(20px) saturate(1.5);background:rgba(6,8,9,.78);border-bottom:1px solid var(--line)}
 .navin{max-width:1220px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:13px}
 .logo{width:38px;height:38px;border-radius:11px;object-fit:cover;border:1px solid rgba(253,206,0,.4);box-shadow:0 0 0 4px rgba(253,206,0,.06),0 10px 28px rgba(0,0,0,.5)}
 .brand{font-weight:900;font-size:18px;letter-spacing:-.03em;line-height:1}
 .brand span{color:var(--y)}
-.brand small{display:block;margin-top:3px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.28em;color:var(--dim);font-weight:700}
+.brand small{display:block;margin-top:3px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.28em;color:var(--dim);font-weight:700}
 .navlinks{margin-left:auto;display:flex;gap:4px;align-items:center}
 .navlinks a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:10px;transition:.2s}
 .navlinks a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-.badge{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mint);border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.07);padding:7px 12px;border-radius:99px;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mint);border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.07);padding:7px 12px;border-radius:99px;white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.45)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 main{max-width:1220px;margin:auto;padding:0 20px 96px}
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:72px 0 56px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--y);text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--y);text-transform:uppercase}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--y)}
 h1{font-size:clamp(46px,6.4vw,82px);line-height:.99;letter-spacing:-.05em;font-weight:900;margin:22px 0 0}
 h1 .grad{background:linear-gradient(94deg,#fff 8%,var(--y) 58%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -62,7 +62,7 @@ h1 .grad{background:linear-gradient(94deg,#fff 8%,var(--y) 58%,var(--amber));-we
 .stats div:last-child{border-right:0}
 .stats b{display:block;font-size:21px;letter-spacing:-.03em}
 .stats b em{font-style:normal;color:var(--y)}
-.stats span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.stats span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
 /* phone */
 .phonewrap{position:relative;display:flex;justify-content:center}
 .phonewrap::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(253,206,0,.22),transparent 65%);filter:blur(30px);top:8%}
@@ -74,9 +74,9 @@ h1 .grad{background:linear-gradient(94deg,#fff 8%,var(--y) 58%,var(--amber));-we
 .p-top img{width:32px;height:32px;border-radius:9px;object-fit:cover}
 .p-top b{font-size:14.5px;letter-spacing:-.02em}.p-top b span{color:var(--y)}
 .p-top small{display:block;color:var(--dim);font-size:11px}
-.p-net{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:var(--mint);border:1px solid rgba(61,220,151,.35);padding:5px 8px;border-radius:99px}
+.p-net{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:var(--mint);border:1px solid rgba(61,220,151,.35);padding:5px 8px;border-radius:99px}
 .p-bal{margin-top:28px}
-.p-bal>span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.p-bal>span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
 .p-bal b{display:block;font-size:42px;letter-spacing:-.045em;margin-top:6px}
 .p-bal b small{font-size:15px;color:var(--y);letter-spacing:0}
 .p-bal em{font-style:normal;color:var(--mint);font-size:12.5px;font-weight:700}
@@ -106,11 +106,11 @@ h1 .grad{background:linear-gradient(94deg,#fff 8%,var(--y) 58%,var(--amber));-we
 .floatcard b{display:block;font-size:14px}.floatcard span{font-size:11.5px;color:var(--mut)}
 .floatcard.a{left:-58px;top:24%}
 .floatcard.b{right:-34px;bottom:12%;animation-delay:-3s}
-.floatcard .tag2{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;color:var(--y);text-transform:uppercase}
+.floatcard .tag2{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.18em;color:var(--y);text-transform:uppercase}
 @keyframes floaty{50%{transform:translateY(-11px)}}
 /* ---------- sections ---------- */
 .sect{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:76px 0 20px;flex-wrap:wrap}
-.sect .kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--y);text-transform:uppercase;font-weight:700}
+.sect .kick{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--y);text-transform:uppercase;font-weight:700}
 .sect h2{font-size:clamp(30px,4.4vw,44px);margin:10px 0 0;letter-spacing:-.04em;line-height:1.05}
 .sect h2 span{color:var(--y)}
 .sect p{color:var(--mut);max-width:440px;line-height:1.65;margin:0;font-size:14.5px}
@@ -119,7 +119,7 @@ h1 .grad{background:linear-gradient(94deg,#fff 8%,var(--y) 58%,var(--amber));-we
 .card:hover{transform:translateY(-3px);border-color:rgba(253,206,0,.4);box-shadow:0 26px 54px rgba(0,0,0,.45)}
 .card:hover::before{opacity:1}
 .card h2{margin:0 0 7px;font-size:18px;letter-spacing:-.02em}
-.card h3{margin:0;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.card h3{margin:0;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .muted{color:var(--mut);font-size:14px;line-height:1.65}
 .dash{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:16px}
 .big{font-size:clamp(40px,5vw,56px);font-weight:900;letter-spacing:-.045em;line-height:1.04;margin:12px 0 4px}
@@ -156,7 +156,7 @@ button.ghost:hover{background:rgba(253,206,0,.09)}
 .picon svg{width:21px;height:21px;stroke:var(--y)}
 .pname{font-weight:800;font-size:16.5px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .psub{color:var(--dim);font-size:12px;margin-top:2px}
-.tag{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--y);border:1px solid rgba(253,206,0,.4);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--y);border:1px solid rgba(253,206,0,.4);padding:6px 10px;border-radius:99px;white-space:nowrap}
 .tag.allowance{color:var(--mint);border-color:rgba(61,220,151,.4)}
 .tag.free{color:var(--blue);border-color:rgba(110,168,255,.4)}
 .mini{display:flex;align-items:center;gap:16px;margin-top:18px}
@@ -172,12 +172,12 @@ button.ghost:hover{background:rgba(253,206,0,.09)}
 .act .val{margin-left:auto;font-weight:800;color:var(--mint);white-space:nowrap;font-size:14px}
 .act .val.out{color:var(--red)}
 .promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px}
-.promise .num{font-family:"JetBrains Mono",monospace;color:var(--y);font-size:12px;font-weight:700;letter-spacing:.2em}
+.promise .num{font-family:"IBM Plex Mono",monospace;color:var(--y);font-size:12px;font-weight:700;letter-spacing:.2em}
 .promise b{display:block;font-size:17px;letter-spacing:-.02em;margin:14px 0 7px}
 .promise p{margin:0}
 .tpl{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:16px}
-.stepnum{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--y),var(--amber));color:#171200;display:grid;place-items:center;font-weight:900;margin-bottom:16px;font-family:"JetBrains Mono",monospace}
+.stepnum{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--y),var(--amber));color:#171200;display:grid;place-items:center;font-weight:900;margin-bottom:16px;font-family:"IBM Plex Mono",monospace}
 .steps b{font-size:16.5px;letter-spacing:-.02em}
 .honest{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .honest ul{margin:14px 0 0;padding-left:19px}
@@ -207,7 +207,7 @@ footer b{color:var(--ink)}footer .y{color:var(--y)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .marquee{margin:64px 0 -28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marquee div{display:flex;gap:52px;width:max-content;padding:15px 0;animation:tick 34s linear infinite;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.marquee div{display:flex;gap:52px;width:max-content;padding:15px 0;animation:tick 34s linear infinite;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
 .marquee b{color:var(--y);font-weight:700}
 @keyframes tick{to{transform:translateX(-50%)}}
 .card::after{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(253,206,0,.65),transparent);opacity:0;transition:opacity .3s}
@@ -239,7 +239,7 @@ main,nav,footer{position:relative;z-index:1}
 .pop{animation:pop .65s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
 @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
 .pagehead{padding:52px 0 4px}
-.pagehead .kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--y);text-transform:uppercase;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.pagehead .kick{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--y);text-transform:uppercase;font-weight:700;display:inline-flex;align-items:center;gap:10px}
 .pagehead .kick::before{content:"";width:34px;height:1px;background:var(--y);animation:kickline .8s cubic-bezier(.22,1,.36,1) both}
 @keyframes kickline{from{width:0}to{width:34px}}
 .pagehead h2{font-size:clamp(36px,5.4vw,58px);margin:14px 0 0;letter-spacing:-.045em;line-height:1.02}
@@ -306,8 +306,8 @@ button,.btn{position:relative;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.orb,.float-chip{animation:none}.card:hover,.pocket:hover{transform:none}}
 
 /* ---------- liquid-glass video hero (adapted) ---------- */
-*{font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-.mono,.badge,.eyebrow,.kick,.tag,.stats span,.p-net,.p-bal>span,footer .mono,.marquee div,.stepnum,.promise .num{font-family:'JetBrains Mono',ui-monospace,monospace}
+*{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.mono,.badge,.eyebrow,.kick,.tag,.stats span,.p-net,.p-bal>span,footer .mono,.marquee div,.stepnum,.promise .num{font-family:'IBM Plex Mono',ui-monospace,monospace}
 .liquid-glass{background:rgba(255,255,255,0.01);background-blend-mode:luminosity;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:none;box-shadow:inset 0 1px 1px rgba(255,255,255,0.1);position:relative;overflow:hidden}
 .liquid-glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(180deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,0.15) 80%,rgba(255,255,255,0.45) 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 /* floating nav pill */
@@ -348,7 +348,7 @@ nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backd
 .hero h1{font-size:clamp(44px,5.6vw,74px)}
 .hero .lede{margin-top:18px}.hero .cta{margin-top:24px}.hero .stats{margin-top:28px}
 .hero .floatcard{background:rgba(10,14,19,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.16),0 26px 60px rgba(0,0,0,.5)}
-.scroll-cue{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);color:rgba(255,255,255,.65);display:grid;place-items:center;gap:2px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.3em;text-decoration:none}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);color:rgba(255,255,255,.65);display:grid;place-items:center;gap:2px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.3em;text-decoration:none}
 .scroll-cue svg{width:18px;height:18px;stroke:currentColor;animation:cue 1.9s ease-in-out infinite}
 @keyframes cue{50%{transform:translateY(5px)}}
 @media(max-width:980px){.hero{grid-template-columns:1fr;gap:36px;padding-top:64px}.hero .phonewrap{transform:none;justify-content:flex-start}}
@@ -356,12 +356,236 @@ nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backd
  .hero{min-height:calc(100svh - 78px);padding:48px 20px 44px;border-radius:0 0 28px 28px}
  .hero h1{font-size:clamp(42px,12vw,58px)}.scroll-cue{display:none}.phone{display:none}.hero .phonewrap{display:none}}
 @media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
+
+/* ================= VEYRA design system ================= */
+.liquid-glass{background:none;backdrop-filter:none;box-shadow:none}.liquid-glass::before{display:none}
+:root{--bg:#101110;--bg2:#141714;--surface:#191D1A;--elev:#20251F;--gold:#D9B75C;--ink:#EAE9E3;--mut:#999C94;--dim:#7C7F78;--line:rgba(255,255,255,.09);--ok:#77B995;--err:#D77C75;--y:#D9B75C;--amber:#B9974A;--mint:#77B995;--red:#D77C75;--blue:#9DB4A6;--panel:#191D1A;--panel2:#20251F;--r:18px}
+*{font-family:'Manrope',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:15.5px;line-height:1.55}
+body::before,body::after,.aurora,.stars,.orb,#glow{display:none!important}
+::selection{background:var(--gold);color:#141310}
+.mono,.badge,.eyebrow,.kick,.tag,.stats span,.marquee div,.stepnum,.proof-grid .mono{font-family:'IBM Plex Mono',ui-monospace,monospace!important}
+h1,h2,.pagehead h2,.sect h2,.final-cta h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em,.sect h2 span,.pagehead h2 span{font-style:italic;color:var(--gold);background:none;-webkit-text-fill-color:var(--gold)}
+main{max-width:1180px;padding:0 24px 96px}
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:rgba(16,17,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0}
+.navin{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:12px;background:none;box-shadow:none;border-radius:0}
+.vmark{width:34px;height:34px;flex:none;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.vmark svg{width:21px;height:21px}
+.brand{font-weight:800;font-size:17px;letter-spacing:.22em;cursor:pointer}
+.brand small{display:block;margin-top:2px;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.3em;color:var(--dim);font-weight:500}
+.navlinks{margin-left:auto;display:flex;gap:2px;align-items:center;background:none;padding:0;border-radius:0}
+.navlinks a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:9px}
+.navlinks a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.navlinks a.active{color:var(--gold);background:rgba(217,183,92,.1);box-shadow:none;font-weight:700}
+.navlinks a.nav-cta{background:var(--gold);color:#171510;font-weight:800;margin-left:10px;padding:9px 16px;border-radius:99px}
+.navlinks a.nav-cta:hover{background:#e4c87a;color:#171510}
+.badge{color:var(--ok);border:1px solid rgba(119,185,149,.35);background:rgba(119,185,149,.06);font-size:10px;letter-spacing:.12em;padding:6px 10px;border-radius:99px}
+.dot{background:var(--ok)}
+.menu-btn{background:var(--surface);border:1px solid var(--line);box-shadow:none}
+.mobile-menu{background:#171A17;border:1px solid var(--line);box-shadow:0 28px 60px rgba(0,0,0,.5)}
+.mobile-menu .mm-cta a.primary{background:var(--gold);color:#171510}
+/* hero */
+.hero{width:auto;margin:0;min-height:0;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding:88px 0 72px;background:none;border-radius:0;overflow:visible}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);background:none;padding:0;border-radius:0}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(52px,6.2vw,84px);line-height:1.02;margin:26px 0 0;text-shadow:none}
+.lede{color:var(--mut);font-size:17px;line-height:1.7;max-width:520px;margin:26px 0 0}
+.lede b{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#171510;border:1px solid var(--gold);border-radius:99px;padding:13px 24px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:none;transition:transform .2s,background .2s;margin:0}
+.btn:hover,button:hover{background:#e4c87a;transform:translateY(-1px);box-shadow:none}
+button{padding:11px 18px;margin:7px 6px 2px 0}
+button:active{transform:scale(.98)}
+.btn.ghost,button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover,button.ghost:hover{border-color:rgba(217,183,92,.55);color:var(--gold);background:rgba(217,183,92,.05)}
+.hero-proof{display:flex;gap:26px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.hero-proof b{color:var(--ink);font-family:'IBM Plex Mono',monospace;font-weight:600;margin-right:6px}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.demo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.demo-k{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.demo-bal{display:block;font-size:42px;font-weight:800;letter-spacing:-.04em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.demo-bal small{font-size:14px;color:var(--gold);letter-spacing:.04em}
+.demo-sub{color:var(--mut);font-size:13px}
+.demo-pockets{margin-top:22px;display:grid;gap:10px}
+.p-pocket{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:0}
+.p-ic{background:rgba(217,183,92,.09);border:1px solid rgba(217,183,92,.25);border-radius:11px}
+.p-ic svg{stroke:var(--gold)}
+.p-bar,.bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.p-bar i,.fill{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.fill::after,.p-bar i::after{display:none}
+.demo-try{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.demo-try label{font-weight:700;font-size:13.5px}
+.demo-row{display:flex;align-items:center;gap:16px;margin-top:10px}
+.demo-row output{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:13px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.12);padding:0;margin:0;border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid #101110;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #101110;cursor:pointer}
+#demoMsg{color:var(--mut);font-size:13.5px;line-height:1.6;margin:10px 0 0}
+.demo-lock{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:14px 16px;border:1px solid rgba(119,185,149,.3);background:rgba(119,185,149,.06);border-radius:14px;font-size:13px;color:#c4d8cb;line-height:1.55}
+.demo-lock svg{width:17px;height:17px;stroke:var(--ok);flex:none;margin-top:2px}
+/* sections & cards */
+.sect{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:84px 0 24px;flex-wrap:wrap}
+.kick,.sect .kick,.pagehead .kick{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+.kick::before,.pagehead .kick::before{content:"";width:32px;height:1px;background:var(--gold)}
+.sect h2{font-size:clamp(34px,4.4vw,50px);line-height:1.08;margin:14px 0 0}
+.sect p{color:var(--mut);max-width:440px;line-height:1.7;margin:0;font-size:14.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.card::before,.card::after{display:none}
+.card:hover{transform:translateY(-2px);border-color:rgba(217,183,92,.35);box-shadow:none}
+.card h2{font-family:'Manrope',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+.card h3{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;font-weight:600}
+.muted{color:var(--mut);font-size:14px;line-height:1.68}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.promise .num{color:var(--gold);font-size:12px;letter-spacing:.18em}
+.promise b{display:block;font-size:16.5px;margin:14px 0 7px;letter-spacing:-.01em}
+.marquee{display:none}
+.landing-sec{margin-top:8px}
+.split-sec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin:96px 0}
+.split-copy h2{font-size:clamp(36px,4.6vw,54px);line-height:1.08;margin:16px 0 18px}
+.textlink{color:var(--gold);font-weight:700;text-decoration:none;display:inline-block;margin-top:16px}
+.textlink:hover{text-decoration:underline}
+.specimen .amt{font-size:38px}
+.specimen .tag{margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.stepnum{width:38px;height:38px;border-radius:11px;background:rgba(217,183,92,.1);border:1px solid rgba(217,183,92,.35);color:var(--gold);display:grid;place-items:center;font-size:13px;margin-bottom:18px}
+.steps b{font-size:16px}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.honest ul{margin:14px 0 0;padding-left:18px}.honest li{color:var(--mut);line-height:1.9;font-size:14px}
+.honest li::marker{color:var(--gold)}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.proof-grid a{color:var(--gold)}
+.proof-grid .mono{font-size:11.5px;line-height:1.75;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line);padding:18px 2px}details:last-child{border-bottom:0}
+details summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+details summary::after{content:"+";color:var(--gold);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);line-height:1.72;margin:12px 0 0;max-width:760px}
+.final-cta{text-align:center;padding:88px 24px 24px}
+.final-cta h2{font-size:clamp(40px,5.6vw,68px);line-height:1.1;margin:0 0 30px}
+/* app pages */
+.page{display:none}.page.active{display:block;animation:pageIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pagehead{padding:60px 0 8px}
+.pagehead h2{font-size:clamp(40px,5.4vw,62px);line-height:1.05;margin:16px 0 0}
+.pagehead p{color:var(--mut);line-height:1.7;max-width:620px;margin:16px 0 0;font-size:15.5px}
+.dash{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px}
+.big{font-size:clamp(42px,5vw,58px);font-weight:800;letter-spacing:-.045em;line-height:1.04;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.big small,.amt small{font-size:14px;color:var(--gold)}
+.delta{color:var(--ok);font-weight:600;font-size:13px}
+.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.overview .card{padding:20px 22px}
+.overview b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.overview span{color:var(--dim);font-size:12px}
+.ringwrap{display:flex;align-items:center;gap:20px;margin-top:16px}
+.ring{transform:rotate(-90deg);flex:none}.ring .track{stroke:rgba(255,255,255,.08)}
+.ring .prog{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.ringnum{font-size:36px;font-weight:800;letter-spacing:-.04em}
+.legend{display:grid;gap:10px;font-size:13.5px;min-width:0}
+.legend div{display:flex;align-items:center;gap:9px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend b{margin-left:auto;color:var(--ink);padding-left:14px}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:14px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.quick a{text-decoration:none;color:var(--ink)}.quick .card{height:100%}
+.quick b{display:block;font-size:16.5px;margin:16px 0 6px}
+.quick .qic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(217,183,92,.09);border:1px solid rgba(217,183,92,.28)}
+.quick .qic svg{width:20px;height:20px;stroke:var(--gold)}
+.quick .go{color:var(--gold);font-weight:800;font-size:13px;display:inline-flex;gap:7px;margin-top:14px}
+input,select{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:#12140f;background:var(--bg2);color:var(--ink);margin:7px 0;font-size:14.5px;font-family:'Manrope',sans-serif;outline:none;min-height:48px}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,183,92,.16)}
+input[type=range]{min-height:0}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:transparent;border:1px solid var(--line);color:var(--mut);padding:9px 16px;border-radius:99px;margin:0;min-height:40px}
+.chip.on{background:var(--gold);color:#171510;border-color:var(--gold)}
+.pocket{animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.phead{display:flex;align-items:center;gap:13px}
+.picon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(217,183,92,.09);border:1px solid rgba(217,183,92,.28);flex:none}
+.picon svg{width:21px;height:21px;stroke:var(--gold)}
+.pname{font-weight:800;font-size:16.5px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.psub{color:var(--dim);font-size:12.5px;margin-top:2px}
+.tag{display:inline-block;margin-left:auto;font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,183,92,.4);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.tag.allowance{color:var(--ok);border-color:rgba(119,185,149,.4)}
+.tag.free{color:var(--mut);border-color:var(--line)}
+.mini{display:flex;align-items:center;gap:16px;margin-top:18px}
+.miniring{flex:none;transform:rotate(-90deg)}.miniring .track{stroke:rgba(255,255,255,.08)}
+.miniring .prog{stroke:var(--gold);stroke-linecap:round}
+.amt{font-size:29px;font-weight:800;letter-spacing:-.035em;margin:8px 0;font-variant-numeric:tabular-nums}
+.pmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;margin:12px 0 6px}
+.activity{display:grid}
+.act{display:flex;gap:14px;padding:16px 2px;border-bottom:1px solid rgba(255,255,255,.07);align-items:center}
+.act:last-child{border-bottom:0}
+.act .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(217,183,92,.08);border:1px solid rgba(217,183,92,.22);flex:none}
+.act .ic svg{width:17px;height:17px;stroke:var(--gold)}
+.act b{display:block;font-size:14px}.act span{color:var(--dim);font-size:12.5px}
+.act .val{margin-left:auto;font-weight:800;color:var(--ok);white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.act .val.out{color:var(--err)}
+.tpl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.analytics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.analytics b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.bars{display:flex;align-items:flex-end;gap:6px;height:72px;margin-top:16px}
+.bars i{flex:1;background:rgba(217,183,92,.75);border-radius:5px 5px 0 0;min-height:5px;transition:height .8s cubic-bezier(.22,1,.36,1)}
+.qrbox{display:grid;place-items:center;padding:18px;background:#EAE9E3;border-radius:16px;margin:14px 0}
+.qrbox img{width:180px;height:180px}
+.modal{position:fixed;inset:0;z-index:140;background:rgba(8,9,8,.72);display:none;place-items:end center;padding:16px}
+.modal.open{display:grid}
+.modal-card{background:var(--elev);border:1px solid var(--line);border-radius:22px;max-width:560px;width:100%;max-height:88svh;overflow:auto;padding:28px;animation:rise .4s both}
+.modal-card h2{font-size:34px;margin:10px 0 4px}
+.kv{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv span{color:var(--dim)}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,84px);background:var(--elev);border:1px solid rgba(217,183,92,.55);color:var(--ink);padding:14px 20px;border-radius:14px;max-width:92vw;z-index:160;font-weight:700;font-size:14px;transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 22px 54px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+.float-chip{position:fixed;right:18px;bottom:96px;z-index:55;display:none;align-items:center;gap:9px;padding:11px 18px;border-radius:99px;border:1px solid rgba(217,183,92,.5);background:var(--elev);color:var(--gold);font-weight:800;font-size:13px;cursor:pointer}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:36px 0 8px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:13px;line-height:1.8}
+footer b{color:var(--ink);letter-spacing:.2em}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.bottomnav{display:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.light{--bg:#F2EFE6;--bg2:#EAE6DA;--surface:#FBF9F2;--elev:#FFFFFF;--ink:#1C1E1A;--mut:#5D6058;--dim:#7C7F78;--line:rgba(20,22,18,.12)}
+body.light nav{background:rgba(242,239,230,.9)}body.light .mobile-menu{background:#FBF9F2}
+body.light input,body.light select{background:#fff}
+@media(max-width:1180px){.navlinks a:nth-child(n+7){display:none}}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:44px;padding:56px 0 56px}.dash{grid-template-columns:1fr 1fr}.dash .hero-card{grid-column:1/-1}.split-sec{grid-template-columns:1fr;gap:30px;margin:72px 0}.split-sec.reverse .specimen{order:2}}
+@media(max-width:860px){
+ .navlinks{display:none!important}.menu-btn{display:grid;margin-left:auto}
+ main{padding:0 18px 118px}.navin{padding:12px 18px}
+ .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:110;justify-content:space-around;padding:8px 4px;border-radius:20px;background:rgba(20,23,20,.94);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 24px 54px rgba(0,0,0,.5)}
+ body.light .bottomnav{background:rgba(251,249,242,.96)}
+ .bottomnav a{flex:1;display:grid;place-items:center;gap:3px;color:var(--dim);text-decoration:none;font-size:8.5px;font-weight:800;padding:7px 1px;border-radius:13px;min-height:48px}
+ .bottomnav a svg{width:20px;height:20px;stroke:currentColor}
+ .bottomnav a.active{color:var(--gold);background:rgba(217,183,92,.12);box-shadow:none;transform:none}
+ .toast{bottom:104px}.pagehead{padding-top:40px}
+ .overview{grid-template-columns:1fr 1fr}.honest{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .hero{padding:44px 0 48px}.hero h1{font-size:clamp(44px,13vw,58px)}
+ .demo{padding:22px}.demo-bal{font-size:36px}
+ .dash,.grid{grid-template-columns:1fr}.sect{margin-top:64px}
+ .card{padding:22px}.btn{padding:13px 20px}
+ .modal{place-items:end stretch;padding:0}.modal-card{border-radius:22px 22px 0 0;max-height:92svh}
+}
+@keyframes pop{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:1;transform:none}
+.hero h1,.sect h2,.pagehead h2{font-weight:400}
+.hero .eyebrow{background:none;padding:0;border-radius:0}
+.hero .btn{background:var(--gold);color:#171510;border:1px solid var(--gold);box-shadow:none}
+.hero .btn:hover{background:#e4c87a}
+.hero .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero-copy>*{animation:pop .55s cubic-bezier(.22,1,.36,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.05s}.hero-copy>*:nth-child(3){animation-delay:.1s}
+.hero-copy>*:nth-child(4){animation-delay:.15s}.hero-copy>*:nth-child(5){animation-delay:.2s}
+.toast{opacity:0;pointer-events:none}.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}html{scroll-behavior:auto}}
 </style></head>
 <body><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="aurora"><i></i><i></i><i></i></div><div class="stars"></div>
 <nav><div class="navin liquid-glass">
-<img class="logo" src="../assets/nexaforge-logo.png" alt="NexaForge">
-<div class="brand">Lumen<span>Vault</span><small>NEXAFORGE</small></div>
+<span class="vmark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M6 7l14 26L34 7h-7.2L20 21.6 13.2 7H6z" fill="#D9B75C"/><path d="M20 33L34 7h-3.4L20 27.4z" fill="#EAE9E3" opacity=".85"/></svg></span>
+<div class="brand">VEYRA<small>SAVE WITH INTENTION</small></div>
 <div class="navlinks liquid-glass">
 <a href="#/dashboard">Dashboard</a><a href="#pockets-sec">Pockets</a><a href="#tools">Tools</a><a href="#/learn">How it works</a>
 <a href="https://github.com/NexaForgeLabs/LumenVault" target="_blank" rel="noopener">GitHub</a>
@@ -372,54 +596,27 @@ nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backd
 </div></nav>
 <main>
 <section class="hero">
-<video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="../assets/hero-poster.jpg" aria-hidden="true" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_230229_7c9bc431-46cf-489a-948d-e8144d8eb5d4.mp4"></video>
-<div class="hero-shade"></div>
 <div class="hero-copy">
-<span class="eyebrow liquid-glass">Savings wallet · Stellar / Soroban</span>
-<h1>Money that<br>follows <span class="grad">your rules.</span></h1>
-<p class="lede">LumenVault splits your money into <b>goal pockets that lock until the target is met</b> and <b>allowance pockets with hard weekly caps</b> for family and team — enforced by a Soroban vault contract, not by willpower.</p>
+<span class="eyebrow">Savings, organized · Stellar / Soroban</span>
+<h1>Save with intention.<br><em>Spend with freedom.</em></h1>
+<p class="lede">Your money, organized into goals and allowances. Every pocket follows its own rules — locked until the target is met, capped each week, or free to spend.</p>
 <div class="cta">
 <a class="btn" href="#/dashboard">Open dashboard
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn ghost liquid-glass" href="#/learn">How it works</a>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn ghost" href="#/learn">How it works</a>
 </div>
-<div class="stats liquid-glass">
-<div><b>40</b><span>Wave issues</span></div>
-<div><b>14<em>/14</em></b><span>Tests passing</span></div>
-<div><b>24<em>h</em></b><span>Emergency wait</span></div>
+<div class="hero-proof"><span><b>Testnet</b> Stellar + Soroban vault</span><span><b>24h</b> emergency wait</span><span><b>Add-only</b> family links</span></div>
 </div>
+<div class="demo" aria-label="Interactive savings pocket demonstration">
+<div class="demo-top"><div><span class="demo-k">Available balance</span><b class="demo-bal"><span id="phoneTotal">0.00</span> <small>USDC</small></b><span class="demo-sub" id="phoneDelta">Across your pockets · testnet demo</span></div><span class="badge"><span class="dot"></span>TESTNET</span></div>
+<div id="phonePockets" class="demo-pockets"></div>
+<div class="demo-try">
+<label for="demoAdd">Try it — add to Rent</label>
+<div class="demo-row"><input type="range" id="demoAdd" min="0" max="190" step="10" value="0" aria-label="Amount to add to Rent pocket"><output id="demoOut">+0 USDC</output></div>
+<p id="demoMsg">Rent is locked until its target. Move the slider to see the pocket respond.</p>
 </div>
-<div class="phonewrap">
-<div class="floatcard a"><span class="tag2">Goal pocket</span><b>Rent · 62% saved</b><span>Locked until 500 USDC</span></div>
-<div class="floatcard b"><span class="tag2">Allowance</span><b>Weekly cap enforced</b><span>Family can add, never take</span></div>
-<div class="phone"><div class="screen">
-<div class="notch"></div>
-<div class="p-top"><img src="../assets/nexaforge-logo.png" alt="">
-<div><b>Lumen<span>Vault</span></b><small>Good evening, Tee</small></div>
-<span class="p-net">TESTNET</span></div>
-<div class="p-bal"><span>Total in pockets</span>
-<b><span id="phoneTotal">0.00</span> <small>USDC</small></b>
-<em id="phoneDelta">Across your pockets</em></div>
-<div class="p-actions">
-<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>Deposit</div>
-<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i>Withdraw</div>
-<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></i>Goals</div>
-<div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></i>Activity</div>
+<div class="demo-lock"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Locked means locked.</b> Early withdrawal is refused by the vault rules — even from you.</span></div>
 </div>
-<div class="p-sec"><b>Your pockets</b><span>See all</span></div>
-<div id="phonePockets"></div>
-<div class="p-lock">
-<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-<span><b>Locked means locked.</b> Early withdrawal is refused on-chain — even from you.</span></div>
-<div class="p-nav">
-<span class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</span>
-<span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Pockets</span>
-<span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Send</span>
-<span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profile</span>
-</div>
-</div></div>
-</div>
-<a class="scroll-cue" href="#/dashboard">SCROLL<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
 <section class="promise">
@@ -429,7 +626,52 @@ nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backd
 <div class="card reveal"><span class="num">04</span><b>Proof, not promises</b><p class="muted">Every action leaves a checkable record. Finished goals earn a downloadable certificate.</p></div>
 </section>
 
-<div class="marquee"><div id="marquee"></div></div>
+
+<section class="landing-sec" id="landing-how">
+<div class="sect"><div><span class="kick">How VEYRA works</span><h2>One balance, <em>many intentions</em></h2></div><p>Split money before you spend it. Each pocket carries its own rule, so discipline is structural — not a daily act of willpower.</p></div>
+<div class="steps">
+<div class="card"><div class="stepnum">01</div><b>Create a pocket</b><p class="muted">Rent, school fees, family allowance, free spend. Name it, set the rule.</p></div>
+<div class="card"><div class="stepnum">02</div><b>Save small, often</b><p class="muted">Deposits, round-ups and a weekly helper keep every goal moving.</p></div>
+<div class="card"><div class="stepnum">03</div><b>Rules hold</b><p class="muted">Goal pockets refuse early withdrawal. Allowances stop at the weekly cap.</p></div>
+<div class="card"><div class="stepnum">04</div><b>Open on your day</b><p class="muted">Target met: withdraw, cash out via a SEP-24 anchor, keep the certificate.</p></div>
+</div></section>
+<section class="landing-sec split-sec">
+<div class="split-copy"><span class="kick">Goal pockets</span><h2>Locked until <em>it matters</em></h2>
+<p class="muted">A goal pocket knows its target and its date. Until the target is met, withdrawal is refused — with one humane exception: a 24-hour emergency unlock you can cancel at any point during the wait.</p>
+<a class="textlink" href="#/pockets">See goal pockets →</a></div>
+<div class="card specimen"><span class="tag goal">Goal</span><div class="pname">Rent</div><div class="amt">310.00 <small>USDC</small></div>
+<div class="bar"><div class="fill" style="width:62%"></div></div><p class="muted">62% of 500 target · 190 to go · locked until met</p></div>
+</section>
+<section class="landing-sec split-sec reverse">
+<div class="card specimen"><span class="tag allowance">Allowance</span><div class="pname">Family allowance</div><div class="amt">32.00 <small>USDC left</small></div>
+<div class="bar"><div class="fill" style="width:36%"></div></div><p class="muted">18 of 50 weekly cap drawn · resets weekly · family can add, never take</p></div>
+<div class="split-copy"><span class="kick">Allowance pockets</span><h2>Generosity with <em>a ceiling</em></h2>
+<p class="muted">Give family and team a weekly allowance that cannot quietly become more. The cap is hard, the reset is automatic, and support links are add-only.</p>
+<a class="textlink" href="#/pockets">See allowance pockets →</a></div>
+</section>
+<section class="landing-sec">
+<div class="sect"><div><span class="kick">Stellar &amp; Soroban</span><h2>Rules enforced <em>on-chain</em></h2></div><p>The vault contract holds the lock and cap logic. Balances are readable on Horizon; every action leaves a public, checkable record.</p></div>
+<div class="proof-grid">
+<div class="card"><h3>Vault contract</h3><p class="mono">CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW</p><p><a href="https://stellar.expert/explorer/testnet/contract/CB3CVFYNYLEHBIOZUSSHEN7YYQMCKRNNHYPZ4O6CNUSF42OTWTETTDFW" target="_blank" rel="noopener">View on StellarExpert</a></p></div>
+<div class="card"><h3>Network</h3><p class="muted">Stellar testnet today. Test money only, unaudited — deliberately, before real funds are ever involved.</p></div>
+<div class="card"><h3>Cash-out path</h3><p class="muted">SEP-24 anchor flow for local currency off-ramp, previewed in Send. A licensed partner is required for live NGN.</p></div>
+</div></section>
+<section class="landing-sec">
+<div class="sect"><div><span class="kick">Security &amp; transparency</span><h2>Calm, because <em>it is checkable</em></h2></div></div>
+<div class="honest">
+<div class="card"><h2>Enforced by design</h2><ul><li>Goal lock refuses early withdrawal</li><li>Allowance cap is a hard ceiling</li><li>Support links are add-only</li><li>Session keys are capped, expiring, revocable</li><li>Guardian recovery waits 3 days, cancelable</li></ul></div>
+<div class="card"><h2>Honest limits</h2><ul><li>Testnet only, unaudited</li><li>On-chain passkey verification is roadmap</li><li>Stellar balances are public</li><li>Never enter a secret key here — public keys only</li></ul></div>
+</div></section>
+<section class="landing-sec">
+<div class="sect"><div><span class="kick">Questions</span><h2>Answered <em>plainly</em></h2></div></div>
+<div class="card">
+<details><summary>Can family take from my pocket?</summary><p>No. Support links only put money in. Opening a pocket is owner-only.</p></details>
+<details><summary>What if there is a real emergency?</summary><p>Request an emergency unlock, wait 24 hours, cancel anytime during the wait. Pressure-proof by design.</p></details>
+<details><summary>Is this real money?</summary><p>Not yet — Stellar testnet with test money, while the rules are proven in public.</p></details>
+</div>
+<div class="final-cta"><h2>Save with intention.<br><em>Spend with freedom.</em></h2><a class="btn" href="#/dashboard">Open dashboard</a></div>
+</section>
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
 <div class="sect reveal" id="dashboard"><div><span class="kick">01 · Dashboard</span><h2>Your money, <span>at a glance</span></h2></div>
 <p>Live demo state, persisted on this device. The Soroban vault enforces the same lock and cap rules on-chain.</p></div>
 <section class="dash reveal">
@@ -437,14 +679,14 @@ nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backd
 <div class="big"><span id="total">0.00</span> <small>USDC</small></div>
 <span class="delta" id="delta">Demo balance · testnet only</span>
 <svg id="spark" viewBox="0 0 520 88" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdce00" stop-opacity=".34"/><stop offset="1" stop-color="#fdce00" stop-opacity="0"/></linearGradient></defs>
-<path id="sparkArea" fill="url(#sparkFill)"/><path id="sparkLine" fill="none" stroke="#fdce00" stroke-width="3" stroke-linecap="round"/>
-<circle id="sparkDot" r="5" fill="#fdce00" stroke="#060809" stroke-width="2.5"/></svg>
+<defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B75C" stop-opacity=".34"/><stop offset="1" stop-color="#D9B75C" stop-opacity="0"/></linearGradient></defs>
+<path id="sparkArea" fill="url(#sparkFill)"/><path id="sparkLine" fill="none" stroke="#D9B75C" stroke-width="3" stroke-linecap="round"/>
+<circle id="sparkDot" r="5" fill="#D9B75C" stroke="#101110" stroke-width="2.5"/></svg>
 <p class="muted" style="margin:6px 0 0">Savings momentum across all pockets</p></div>
 <div class="card"><h3>Goal progress</h3>
 <div class="ringwrap">
 <svg class="ring" width="118" height="118" viewBox="0 0 118 118">
-<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdce00"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs>
+<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B75C"/><stop offset="1" stop-color="#B9974A"/></linearGradient></defs>
 <circle class="track" cx="59" cy="59" r="50" fill="none" stroke-width="11"/>
 <circle class="prog" id="goalRing" cx="59" cy="59" r="50" fill="none" stroke-width="11" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
 <div><div class="ringnum" id="goalPct">0%</div><p class="muted" id="goalTxt" style="margin:4px 0 0">of goal targets reached</p></div>
@@ -557,7 +799,7 @@ nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backd
 <div class="card reveal"><h2>Inactivity lock</h2><p class="muted">Wallet locks itself when idle, like a banking app. Unlock to continue.</p>
 <select id="lockMins"><option value="1">1 minute</option><option value="5" selected>5 minutes</option><option value="15">15 minutes</option></select>
 <button onclick="lockNow()">Lock now</button><div id="lockOut" class="muted"></div></div>
-<div class="card reveal"><h2>Verified assets</h2><p class="muted">Fake USDC is real. LumenVault checks the issuer, not just the code, and flags lookalikes.</p>
+<div class="card reveal"><h2>Verified assets</h2><p class="muted">Fake USDC is real. VEYRA checks the issuer, not just the code, and flags lookalikes.</p>
 <input id="assetCode" value="USDC"><input id="assetIssuer" placeholder="Issuer G…">
 <button onclick="assetCheck()">Check asset</button><div id="assetOut" class="muted"></div></div>
 </section>
@@ -597,11 +839,11 @@ nav{background:transparent;border-bottom:none;backdrop-filter:none;-webkit-backd
 <section class="card reveal"><div class="activity" id="activity"></div></section>
 
 <footer>
-<div><b>Lumen<span class="y">Vault</span></b> by NexaForge<br>Stellar testnet only · Unaudited · Keys never leave your device</div>
-<div class="mono" style="font-size:11px;letter-spacing:.14em">SAVE IN POCKETS · SPEND WITH PERMISSION</div>
+<div><b>VEYRA</b><br>Stellar testnet only · Unaudited · Keys never leave your device</div>
+<div class="mono" style="font-size:11px;letter-spacing:.14em">SAVE WITH INTENTION · SPEND WITH FREEDOM</div>
 </footer>
 </main>
-<button class="float-chip" id="installBtn">Install LumenVault</button>
+<button class="float-chip" id="installBtn">Install VEYRA</button>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -634,7 +876,7 @@ let activity=JSON.parse(localStorage.getItem('lv-activity')||'null')||[
  {ic:'down',t:'School fees deposit',s:'Goal pocket · locked until target',v:'+25.00'}];
 activity.forEach(a=>{if(!ICONS[a.ic])a.ic='down';a.t=cleanName(a.t)});
 let filter='all',shownTotal=0;
-const COLORS=['#fdce00','#ff9d00','#3ddc97','#6ea8ff','#ff7ab8','#b48aff'];
+const COLORS=['#D9B75C','#B9974A','#77B995','#9DB4A6','#C9A86A','#8FA398'];
 function log(ic,t,s,v){activity.unshift({ic,t,s,v});activity=activity.slice(0,8);localStorage.setItem('lv-activity',JSON.stringify(activity))}
 function save(){localStorage.setItem('lv-pockets',JSON.stringify(pockets));render();syncSelects()}
 function countUp(el,to){const from=shownTotal,t0=performance.now();
@@ -648,7 +890,7 @@ function donut(){const total=pockets.reduce((a,p)=>a+p.balance,0)||1;let acc=0;
  $('donut').innerHTML='<circle cx="59" cy="59" r="46" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="15"/>'+pockets.slice(0,6).map((p,i)=>{
   const frac=p.balance/total,start=acc;acc+=frac;const C=2*Math.PI*46;
   return `<circle cx="59" cy="59" r="46" fill="none" stroke="${COLORS[i%6]}" stroke-width="15" stroke-dasharray="${Math.max(0,frac*C-3)} ${C}" stroke-dashoffset="${-start*C}" transform="rotate(-90 59 59)"/>`}).join('')+
-  `<text x="59" y="56" text-anchor="middle" fill="#f4f6f8" font-size="18" font-weight="900">${pockets.length}</text><text x="59" y="74" text-anchor="middle" fill="#667085" font-size="10.5">pockets</text>`;
+  `<text x="59" y="56" text-anchor="middle" fill="#EAE9E3" font-size="18" font-weight="900">${pockets.length}</text><text x="59" y="74" text-anchor="middle" fill="#7C7F78" font-size="10.5">pockets</text>`;
  $('legend').innerHTML=pockets.slice(0,5).map((p,i)=>`<div><span class="sw" style="background:${COLORS[i%6]}"></span>${esc(p.name)}<b>${Math.round(p.balance/total*100)}%</b></div>`).join('')}
 function phoneSync(total){
  $('phoneTotal').textContent=total.toFixed(2);
@@ -685,7 +927,8 @@ function render(){dashboard();
    <div class="muted">${status}</div></div>
   </div>
   ${p.target?`<div class="bar"><div class="fill" style="width:${pct}%"></div></div>`:''}
-  <button onclick="dep(${p.i})">Deposit 10</button><button class="ghost" onclick="wd(${p.i})">Withdraw 10</button></div>`}).join('')
+  <div class="pmeta"><span>${p.target?Math.max(0,p.target-p.balance).toFixed(2)+' USDC remaining':'No target — spend anytime'}</span><span>${p.created?'Created '+new Date(p.created).toLocaleDateString():'Demo pocket'}</span></div>
+  <button onclick="dep(${p.i})">Deposit 10</button><button class="ghost" onclick="wd(${p.i})">Withdraw 10</button><button class="ghost" onclick="pocketDetail(${p.i})">Details</button></div>`}).join('')
   :'<div class="card muted">No pockets in this view yet — create one below.</div>';
  $('activity').innerHTML=activity.map((a,n)=>`<div class="act" style="animation-delay:${n*50}ms"><div class="ic">${ICONS[a.ic]||ICONS.down}</div><div><b>${esc(a.t)}</b><span>${esc(a.s)}</span></div><div class="val ${a.v.startsWith('-')?'out':''}">${esc(a.v)} USDC</div></div>`).join('');
  bindGlow()}
@@ -766,8 +1009,8 @@ function emgRequest(){const p=pockets[+$('emgPocket').value];if(!p)return toast(
 function emgCancel(){const p=pockets[+$('emgPocket').value];if(!p)return;p.emergencyUnlockAt=0;save();emgState();toast('Emergency unlock cancelled, pocket stays locked')}
 function certificate(){const p=pockets[+$('certPocket').value];if(!p)return toast('No goal pocket');
  if(!(p.target>0&&p.balance>=p.target)){$('certOut').textContent=`Not yet — ${p.balance.toFixed(2)} of ${p.target} USDC. Keep saving small-small.`;return}
- const txt=`LUMENVAULT GOAL CERTIFICATE\nPocket: ${p.name}\nSaved: ${p.balance.toFixed(2)} USDC (target ${p.target})\nCompleted: ${new Date().toLocaleDateString()}\nStellar testnet demo · NexaForge`;
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='lumenvault-certificate.txt';a.click();
+ const txt=`VEYRA GOAL CERTIFICATE\nPocket: ${p.name}\nSaved: ${p.balance.toFixed(2)} USDC (target ${p.target})\nCompleted: ${new Date().toLocaleDateString()}\nStellar testnet demo · VEYRA`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='veyra-certificate.txt';a.click();
  $('certOut').textContent='Certificate downloaded — proof you finished.'}
 function addContact(){const n=$('cname').value.trim(),a=$('caddr').value.trim();if(!n||!a)return toast('Name and address required');
  const cs=JSON.parse(localStorage.getItem('lv-contacts')||'[]');cs.push({name:n,addr:a});
@@ -780,9 +1023,9 @@ function receiveLink(){const a=$('recvAddr').value.trim();if(!validG(a))return t
 const MQ=['Goal pockets lock on-chain','Allowance caps enforced','Add-only family links','Round-up savings','SEP-24 NGN off-ramp','Soroban vault','Passkey-ready','Stellar testnet'];
 $('marquee').innerHTML=MQ.concat(MQ).map(t=>`<span><b>//</b> ${t}</span>`).join('');
 render();bindGlow();syncSelects();emgState();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=7').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=8').catch(()=>{});
 async function passkeyCreate(){const out=$('pkOut');try{
- const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'LumenVault'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'lumenvault-user',displayName:'LumenVault user'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'preferred'},timeout:60000}});
+ const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'VEYRA'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'veyra-user',displayName:'VEYRA user'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'preferred'},timeout:60000}});
  localStorage.setItem('lv-passkey',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
  out.textContent='Passkey created on this device. Fingerprint/face now approves here.';toast('Passkey created');
 }catch(e){out.textContent='Passkey create failed: '+e.message}}
@@ -808,7 +1051,7 @@ function assetCheck(){const code=$('assetCode').value.trim().toUpperCase(),iss=$
  const verified={USDC:'GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN'};
  $('assetOut').textContent=code==='XLM'?'Native XLM — verified.':verified[code]===iss?code+' verified issuer.':verified[code]?'Warning: '+code+' lookalike — issuer does not match the verified one.':code+' unlisted issuer — check before trusting.'}
 let lockTimer;function armLock(){clearTimeout(lockTimer);lockTimer=setTimeout(lockNow,(+$('lockMins').value||5)*60000)}
-function lockNow(){let o=document.getElementById('lockOverlay');if(!o){o=document.createElement('div');o.id='lockOverlay';o.style.cssText='position:fixed;inset:0;background:rgba(3,5,10,.96);z-index:99;display:grid;place-items:center;text-align:center;padding:24px';o.innerHTML='<div><h2>LumenVault locked</h2><p class="muted">Idle lock. Your pockets stay locked either way.</p><button onclick="unlockWallet()">Unlock</button></div>';document.body.appendChild(o)}o.style.display='grid'}
+function lockNow(){let o=document.getElementById('lockOverlay');if(!o){o=document.createElement('div');o.id='lockOverlay';o.style.cssText='position:fixed;inset:0;background:rgba(3,5,10,.96);z-index:99;display:grid;place-items:center;text-align:center;padding:24px';o.innerHTML='<div><h2>VEYRA locked</h2><p class="muted">Idle lock. Your pockets stay locked either way.</p><button onclick="unlockWallet()">Unlock</button></div>';document.body.appendChild(o)}o.style.display='grid'}
 function unlockWallet(){document.getElementById('lockOverlay').style.display='none';armLock();toast('Unlocked')}
 ['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(document.getElementById('lockOverlay')?.style.display!=='grid')armLock()},{passive:true}));
 skRender();recRender();armLock();
@@ -882,8 +1125,7 @@ Object.entries(kicks).forEach(([r,t])=>{const k=pageEls[r].querySelector('.sect 
 /* nav */
 const LABELS={home:'Home',dashboard:'Dashboard',pockets:'Pockets',send:'Send',receive:'Receive',activity:'Activity',settings:'Settings',learn:'Learn'};
 document.querySelector('.navlinks').innerHTML=ROUTES.map(r=>`<a href="#/${r}" data-route="${r}">${LABELS[r]}</a>`).join('')
- +'<a href="https://github.com/NexaForgeLabs/LumenVault" target="_blank" rel="noopener">GitHub</a>'
- +'<span class="badge"><span class="dot"></span>STELLAR TESTNET</span>';
+ +'<a class="nav-cta" href="#/settings">Connect wallet</a>';
 document.querySelector('.brand').addEventListener('click',()=>{location.hash='#/home'});
 const BICONS={home:'<path d="M4 11l8-7 8 7v9H4z"/>',dashboard:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
  pockets:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -905,7 +1147,7 @@ function show(r){
  ROUTES.forEach(x=>pageEls[x].classList.toggle('active',x===r));
  document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===r));
  document.querySelectorAll('.p-nav > span').forEach((d,i)=>d.classList.toggle('on',pNavRoutes[i]===r));
- document.title='LumenVault — '+LABELS[r];
+ document.title='VEYRA — '+LABELS[r];
  const page=pageEls[r];
  page.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
  page.querySelectorAll(':scope > .sect, :scope > .pagehead, .card').forEach((el,i)=>{
@@ -950,7 +1192,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,.btn');if
 const cv=document.createElement('canvas');cv.id='confetti';document.body.appendChild(cv);
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
- const cols=['#fdce00','#ff9d00','#3ddc97','#6ea8ff','#ffffff'];
+ const cols=['#D9B75C','#B9974A','#77B995','#9DB4A6','#ffffff'];
  const ps=Array.from({length:90},()=>({x:innerWidth/2+(Math.random()-.5)*320,y:innerHeight*.62,
   vx:(Math.random()-.5)*11,vy:-Math.random()*11-5,s:Math.random()*7+4,c:cols[Math.random()*cols.length|0],
   r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3}));
@@ -983,4 +1225,135 @@ const _tpl=useTemplate;useTemplate=function(i){_tpl(i);confetti()};
 let deferredInstall;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('installBtn');if(b)b.style.display='inline-flex'});
 document.addEventListener('click',async e=>{if(e.target.id==='installBtn'&&deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;e.target.style.display='none'}});
 addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);document.querySelectorAll('.orb').forEach((o,i)=>{o.style.translate=`${x*(14+i*10)}px ${y*(14+i*10)}px`})},{passive:true});
-</script></body></html>
+</script>
+<script>
+/* VEYRA enhancements: landing placement, demo, detail, filters, analytics, QR, settings */
+(function(){
+ const home=document.getElementById('page-home');
+ if(home){document.querySelectorAll('.landing-sec').forEach(sec=>home.appendChild(sec));
+  const mq=home.querySelector('.marquee');if(mq)mq.remove();}
+ /* interactive hero demo (preview only, does not move demo balances) */
+ const slider=document.getElementById('demoAdd');
+ function demoSync(){
+   const add=+slider.value,out=document.getElementById('demoOut'),msg=document.getElementById('demoMsg');
+   const rent=(typeof pockets!=='undefined'&&pockets.find(p=>p.name==='Rent'))||{balance:310,target:500};
+   const bal=Math.min(rent.target,rent.balance+add),pct=Math.round(bal/rent.target*100);
+   out.textContent='+'+add+' USDC';
+   msg.textContent=bal>=rent.target?'Target met — the pocket unlocks. That is the whole idea.':
+     `Rent would reach ${bal.toFixed(0)} of ${rent.target} USDC (${pct}%). ${Math.max(0,rent.target-bal).toFixed(0)} to go, still locked until met.`;
+   const first=document.querySelector('#phonePockets .p-pocket .p-bar i');
+   if(first)first.style.width=pct+'%';
+ }
+ if(slider){slider.addEventListener('input',demoSync);setTimeout(demoSync,350);}
+ /* pocket creation dates for detail view */
+ if(typeof pockets!=='undefined'){let changed=false;
+  pockets.forEach(p=>{if(!p.created){p.created=Date.now();changed=true}});
+  if(changed)localStorage.setItem('lv-pockets',JSON.stringify(pockets));}
+ /* pocket detail modal */
+ const modal=document.createElement('div');modal.className='modal';modal.id='pocketModal';
+ modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+ modal.innerHTML='<div class="modal-card" id="pocketModalCard"></div>';document.body.appendChild(modal);
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+ addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+ window.pocketDetail=function(i){const p=pockets[i];if(!p)return;
+  const pct=p.target?Math.min(100,Math.round(p.balance/p.target*100)):100;
+  const rule=p.kind==='goal'?(p.balance>=p.target&&p.target?'Target met — unlocked':'Locked until target is met')
+   :p.kind==='allowance'?`Weekly cap ${p.target} USDC · drawn ${p.drawn||0} · resets weekly`:'Free to spend anytime';
+  const hist=(typeof activity!=='undefined'?activity:[]).filter(a=>a.t.toLowerCase().includes(p.name.toLowerCase())).slice(0,5);
+  document.getElementById('pocketModalCard').innerHTML=
+   `<span class="tag ${p.kind}">${p.kind} pocket</span><h2>${esc(p.name)}</h2><p class="muted">${rule}</p>
+    <div class="amt">${p.balance.toFixed(2)} <small>USDC</small></div>
+    ${p.target?`<div class="bar"><div class="fill" style="width:${pct}%"></div></div>`:''}
+    <div class="kv"><span>Progress</span><b>${pct}%</b></div>
+    <div class="kv"><span>Target / cap</span><b>${p.target?p.target+' USDC':'—'}</b></div>
+    <div class="kv"><span>Remaining</span><b>${p.target?Math.max(0,p.target-p.balance).toFixed(2)+' USDC':'—'}</b></div>
+    <div class="kv"><span>Lock status</span><b>${p.kind==='goal'&&p.balance<p.target?'Locked':'Open'}</b></div>
+    <div class="kv"><span>Created</span><b>${p.created?new Date(p.created).toLocaleDateString():'Demo pocket'}</b></div>
+    <h3 style="margin-top:22px">Recent history</h3>
+    ${hist.length?hist.map(a=>`<div class="kv"><span>${esc(a.t)}</span><b>${esc(a.v)} USDC</b></div>`).join(''):'<p class="muted">No recorded activity for this pocket yet.</p>'}
+    <div style="margin-top:20px"><button onclick="dep(${i});pocketDetail(${i})">Deposit 10</button>
+    <button class="ghost" onclick="wd(${i});pocketDetail(${i})">Withdraw 10</button>
+    <button class="ghost" onclick="document.getElementById('pocketModal').classList.remove('open')">Close</button></div>`;
+  modal.classList.add('open');};
+ /* dashboard overview strip */
+ const dashPage=document.getElementById('page-dashboard');
+ if(dashPage){const ov=document.createElement('section');ov.className='overview';ov.id='overview';
+  const dash=dashPage.querySelector('.dash');if(dash)dash.after(ov);
+  window.__veyraOverview=function(){if(typeof pockets==='undefined')return;
+   const total=pockets.reduce((a,p)=>a+p.balance,0);
+   const locked=pockets.filter(p=>p.kind==='goal'&&p.balance<p.target).reduce((a,p)=>a+p.balance,0);
+   const avail=pockets.filter(p=>p.kind!=='goal'||p.balance>=p.target).reduce((a,p)=>a+p.balance,0);
+   ov.innerHTML=[['Total savings',total.toFixed(2)+' USDC'],['Available',avail.toFixed(2)+' USDC'],
+    ['Locked savings',locked.toFixed(2)+' USDC'],['Active pockets',String(pockets.length)]]
+    .map(x=>`<div class="card"><h3>${x[0]}</h3><b>${x[1]}</b><span>Demo state · testnet</span></div>`).join('');};
+  __veyraOverview();setInterval(__veyraOverview,4000);}
+ /* activity filters + analytics */
+ const actPage=document.getElementById('page-activity');
+ if(actPage){const head=actPage.querySelector('.sect');
+  const an=document.createElement('section');an.className='analytics';an.id='analytics';
+  const chips=document.createElement('div');chips.className='chips';chips.style.margin='0 0 16px';
+  chips.innerHTML=[['all','All'],['dep','Deposits'],['wd','Withdrawals'],['transfer','Transfers']]
+   .map((c,i)=>`<button class="chip${i===0?' on':''}" data-af="${c[0]}">${c[1]}</button>`).join('');
+  if(head){head.after(an);an.after(chips);}
+  function analytics(){if(typeof pockets==='undefined')return;
+   const goals=pockets.filter(p=>p.kind==='goal'&&p.target>0);
+   const gp=goals.length?Math.round(goals.reduce((a,p)=>a+Math.min(p.balance,p.target),0)/goals.reduce((a,p)=>a+p.target,0)*100):100;
+   const allow=pockets.filter(p=>p.kind==='allowance'&&p.target>0);
+   const au=allow.length?Math.round(allow.reduce((a,p)=>a+(p.drawn||0),0)/allow.reduce((a,p)=>a+p.target,0)*100):0;
+   const vals=(typeof activity!=='undefined'?activity:[]).map(a=>Math.abs(parseFloat(a.v)||0));
+   const max=Math.max(...vals,1);
+   an.innerHTML=`<div class="card"><h3>Goal completion</h3><b>${gp}%</b><span class="muted">across ${goals.length} goal pockets</span></div>
+    <div class="card"><h3>Allowance used</h3><b>${au}%</b><span class="muted">of weekly caps drawn</span></div>
+    <div class="card"><h3>Recent movement</h3><div class="bars">${vals.slice(0,8).reverse().map(v=>`<i style="height:${Math.max(8,v/max*100)}%"></i>`).join('')||'<i style="height:8%"></i>'}</div><span class="muted">Latest recorded activity, demo data</span></div>`;}
+  analytics();setInterval(analytics,4000);
+  chips.addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(!b)return;
+   chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+   const f=b.dataset.af;
+   document.querySelectorAll('#activity .act').forEach(row=>{
+    const v=row.querySelector('.val')?.textContent||'',t=row.textContent.toLowerCase();
+    const show=f==='all'||(f==='dep'&&v.trim().startsWith('+'))||(f==='wd'&&v.trim().startsWith('-'))||
+      (f==='transfer'&&/send|allowance|transfer/.test(t));
+    row.style.display=show?'':'none';});});}
+ /* send: asset selector */
+ const sendCard=[...document.querySelectorAll('#page-send .card')].find(c=>c.querySelector('h2')?.textContent.trim()==='Send preview');
+ if(sendCard&&!document.getElementById('sendAsset')){
+  const lab=document.createElement('label');lab.textContent='Asset';
+  const sel=document.createElement('select');sel.id='sendAsset';
+  sel.innerHTML='<option>USDC</option><option>XLM</option>';
+  const amt=document.getElementById('sendAmt');amt.before(lab);lab.after(sel);}
+ /* receive: QR + copy */
+ const recvCard=[...document.querySelectorAll('#page-receive .card')].find(c=>c.querySelector('h2')?.textContent.trim()==='Receive');
+ if(recvCard&&!document.getElementById('qrBox')){
+  const box=document.createElement('div');box.id='qrBox';
+  box.innerHTML='<p class="muted">Enter your address, create a request link, and a scannable QR appears here.</p>';
+  recvCard.appendChild(box);
+  const copy=document.createElement('button');copy.className='ghost';copy.textContent='Copy address';
+  copy.onclick=()=>{const a=document.getElementById('recvAddr').value.trim();
+   if(!a)return toast('Enter your address first');
+   if(navigator.clipboard)navigator.clipboard.writeText(a);toast('Address copied')};
+  recvCard.appendChild(copy);
+  const out=document.getElementById('recvOut');
+  new MutationObserver(()=>{});
+  setInterval(()=>{const v=out.value;if(v&&box.dataset.v!==v){box.dataset.v=v;
+   box.innerHTML=`<div class="qrbox"><img alt="QR code for your payment request" loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=${encodeURIComponent(v)}"></div><p class="muted mono" style="overflow-wrap:anywhere;font-size:11.5px">${esc(v)}</p>`;}},700);}
+ /* settings: network, theme, notifications */
+ const setPage=document.getElementById('page-settings');
+ if(setPage&&!document.getElementById('prefCard')){
+  const grid=document.createElement('section');grid.className='grid';
+  grid.innerHTML=`<div class="card" id="prefCard"><h2>Preferences</h2>
+   <p class="muted">Network: <b>Stellar testnet</b> · Horizon reads live, signing labelled roadmap where it is not live.</p>
+   <button class="ghost" id="themeBtn">Toggle light theme</button>
+   <button class="ghost" id="notifBtn">Notifications: ${localStorage.getItem('veyra-notif')==='off'?'off':'on'}</button>
+   <p class="muted">VEYRA never asks for a secret key or seed phrase. Public keys only, keys stay on your device.</p></div>`;
+  setPage.appendChild(grid);
+  if(localStorage.getItem('veyra-theme')==='light')document.body.classList.add('light');
+  document.getElementById('themeBtn').onclick=()=>{
+   const light=document.body.classList.toggle('light');
+   localStorage.setItem('veyra-theme',light?'light':'dark');toast(light?'Light theme':'Dark theme')};
+  document.getElementById('notifBtn').onclick=e=>{
+   const off=localStorage.getItem('veyra-notif')!=='off';
+   localStorage.setItem('veyra-notif',off?'off':'on');
+   e.target.textContent='Notifications: '+(off?'off':'on');toast('Preference saved')};}
+})();
+</script>
+</body></html>
