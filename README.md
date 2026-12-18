@@ -1,6 +1,6 @@
 # VEYRA
 
-![VEYRA](assets/veyra-mark.svg)
+<img src="assets/veyra-logo.jpg" alt="VEYRA" width="180">
 
 **Save with intention. Spend with freedom.**
 
