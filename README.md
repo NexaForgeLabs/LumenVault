@@ -46,7 +46,7 @@ contract, not by willpower.
 
 ## Live demo
 
-Live: https://nexaforge-lumenvault.vercel.app — installable PWA, testnet only.
+Live: https://veyra-stellar.vercel.app — installable PWA, testnet only.
 Mirror: https://nexaforgelabs.github.io/VEYRA/
 
 ## On-chain proof (Stellar testnet, deployed 2026-12-17)
